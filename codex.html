@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谷种图鉴 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="seed-dry" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="40" rx="25" ry="15" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="20" y1="35" x2="60" y2="35" stroke="#6B5344" stroke-width="2" />
+            <line x1="22" y1="42" x2="58" y2="42" stroke="#6B5344" stroke-width="2" />
+            <line x1="25" y1="48" x2="55" y2="48" stroke="#6B5344" stroke-width="2" />
+        </symbol>
+        <symbol id="seed-sprouting" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="55" rx="20" ry="12" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M40 43 Q40 30 35 25" stroke="#4CAF50" stroke-width="4" fill="none" stroke-linecap="round" />
+            <ellipse cx="32" cy="22" rx="8" ry="5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M40 38 Q45 32 50 28" stroke="#4CAF50" stroke-width="3" fill="none" stroke-linecap="round" />
+            <ellipse cx="52" cy="25" rx="6" ry="4" fill="#81C784" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="seedling" viewBox="0 0 80 80">
+            <path d="M40 70 L40 35" stroke="#4CAF50" stroke-width="3" />
+            <path d="M40 50 Q25 45 20 35" stroke="#66BB6A" stroke-width="3" fill="none" />
+            <path d="M40 45 Q55 40 60 30" stroke="#66BB6A" stroke-width="3" fill="none" />
+            <ellipse cx="20" cy="33" rx="8" ry="3" fill="#81C784" stroke="#1a1a1a" stroke-width="2"
+                transform="rotate(-30 20 33)" />
+            <ellipse cx="60" cy="28" rx="8" ry="3" fill="#81C784" stroke="#1a1a1a" stroke-width="2"
+                transform="rotate(30 60 28)" />
+            <ellipse cx="40" cy="70" rx="15" ry="5" fill="#6D4C41" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="growing-plant" viewBox="0 0 80 80">
+            <path d="M40 75 L40 25" stroke="#795548" stroke-width="3" />
+            <ellipse cx="40" cy="22" rx="6" ry="14" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2" />
+            <line x1="40" y1="14" x2="40" y2="32" stroke="#8B7355" stroke-width="1.5" />
+            <path d="M40 45 Q25 50 18 60" stroke="#66BB6A" stroke-width="2.5" fill="none" />
+            <ellipse cx="18" cy="62" rx="5" ry="2" fill="#81C784" stroke="#1a1a1a" stroke-width="1.5"
+                transform="rotate(-30 18 62)" />
+        </symbol>
+        <symbol id="mature-golden" viewBox="0 0 80 80">
+            <path d="M40 75 L40 20" stroke="#8B7355" stroke-width="3" />
+            <ellipse cx="40" cy="20" rx="8" ry="18" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+            <line x1="34" y1="10" x2="34" y2="30" stroke="#8B7355" stroke-width="1.5" />
+            <line x1="46" y1="10" x2="46" y2="30" stroke="#8B7355" stroke-width="1.5" />
+            <line x1="40" y1="5" x2="40" y2="35" stroke="#8B7355" stroke-width="1.5" />
+            <ellipse cx="34" cy="38" rx="3" ry="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="46" cy="42" rx="3" ry="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+
+        <!-- 谷种品种 SVG (12 种) -->
+        <symbol id="rice-nanjing" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="32" ry="20" fill="#F5E6C8" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M30 50 Q50 38 70 50" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M32 56 Q50 64 68 56" stroke="#8B7355" stroke-width="2" fill="none" />
+            <ellipse cx="50" cy="20" rx="3" ry="8" fill="#4CAF50" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="rice-simiao" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="40" ry="14" fill="#FFF8E1" stroke="#1a1a1a" stroke-width="3" />
+            <ellipse cx="50" cy="55" rx="40" ry="14" fill="none" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="20" y1="50" x2="80" y2="50" stroke="#8B7355" stroke-width="1" />
+            <line x1="20" y1="55" x2="80" y2="55" stroke="#8B7355" stroke-width="1" />
+            <line x1="20" y1="60" x2="80" y2="60" stroke="#8B7355" stroke-width="1" />
+        </symbol>
+        <symbol id="rice-red" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="35" ry="18" fill="#A0522D" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M25 50 Q50 42 75 50" stroke="#5D2F0F" stroke-width="2" fill="none" />
+            <path d="M28 56 Q50 64 72 56" stroke="#5D2F0F" stroke-width="2" fill="none" />
+            <circle cx="35" cy="35" r="3" fill="#A0522D" stroke="#1a1a1a" stroke-width="1.5" />
+            <circle cx="65" cy="35" r="3" fill="#A0522D" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="rice-black" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="32" ry="20" fill="#2C1810" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M28 50 Q50 42 72 50" stroke="#000" stroke-width="2" fill="none" />
+            <path d="M30 56 Q50 64 70 56" stroke="#000" stroke-width="2" fill="none" />
+            <ellipse cx="30" cy="25" rx="4" ry="3" fill="#2C1810" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="70" cy="25" rx="4" ry="3" fill="#2C1810" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="rice-glutinous" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="30" ry="22" fill="#FAF0E6" stroke="#1a1a1a" stroke-width="3" />
+            <circle cx="42" cy="48" r="2" fill="#8B7355" />
+            <circle cx="55" cy="52" r="2" fill="#8B7355" />
+            <circle cx="48" cy="55" r="2" fill="#8B7355" />
+            <circle cx="58" cy="46" r="2" fill="#8B7355" />
+        </symbol>
+        <symbol id="rice-sea" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="33" ry="18" fill="#E8DCC4" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M15 65 Q25 60 35 65 Q45 70 55 65 Q65 60 75 65 Q85 70 95 65" stroke="#4FC3F7" stroke-width="2.5"
+                fill="none" />
+            <path d="M15 72 Q25 67 35 72 Q45 77 55 72 Q65 67 75 72 Q85 77 95 72" stroke="#29B6F6" stroke-width="2"
+                fill="none" />
+            <line x1="50" y1="20" x2="50" y2="35" stroke="#66BB6A" stroke-width="2" />
+            <ellipse cx="50" cy="20" rx="3" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="rice-purple" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="32" ry="20" fill="#6A1B9A" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M28 50 Q50 42 72 50" stroke="#4A148C" stroke-width="2" fill="none" />
+            <path d="M30 56 Q50 64 70 56" stroke="#4A148C" stroke-width="2" fill="none" />
+            <ellipse cx="30" cy="30" rx="5" ry="3" fill="#9C27B0" stroke="#1a1a1a" stroke-width="1.5"
+                transform="rotate(-20 30 30)" />
+        </symbol>
+        <symbol id="rice-upland" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="30" ry="18" fill="#D2B48C" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M30 55 Q50 47 70 55" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M32 61 Q50 69 68 61" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M20 80 L25 70 L30 80 L35 70 L40 80 L45 70 L50 80 L55 70 L60 80 L65 70 L70 80 L75 70 L80 80"
+                stroke="#795548" stroke-width="2" fill="none" />
+        </symbol>
+        <symbol id="rice-ivory" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="34" ry="20" fill="#FFFFF0" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M25 50 Q50 42 75 50" stroke="#D4C896" stroke-width="1.5" fill="none" />
+            <path d="M27 56 Q50 64 73 56" stroke="#D4C896" stroke-width="1.5" fill="none" />
+            <line x1="40" y1="35" x2="40" y2="65" stroke="#D4C896" stroke-width="1" />
+            <line x1="60" y1="35" x2="60" y2="65" stroke="#D4C896" stroke-width="1" />
+        </symbol>
+        <symbol id="rice-brown" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="33" ry="19" fill="#8B6F47" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M27 50 Q50 42 73 50" stroke="#5D4037" stroke-width="2" fill="none" />
+            <path d="M29 56 Q50 64 71 56" stroke="#5D4037" stroke-width="2" fill="none" />
+            <line x1="35" y1="40" x2="35" y2="60" stroke="#5D4037" stroke-width="1" />
+            <line x1="50" y1="38" x2="50" y2="62" stroke="#5D4037" stroke-width="1" />
+            <line x1="65" y1="40" x2="65" y2="60" stroke="#5D4037" stroke-width="1" />
+        </symbol>
+        <symbol id="rice-japonica" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="28" ry="22" fill="#F5DEB3" stroke="#1a1a1a" stroke-width="3" />
+            <ellipse cx="50" cy="50" rx="20" ry="14" fill="#FFE4B5" stroke="#1a1a1a" stroke-width="1.5" />
+            <path d="M40 50 Q50 44 60 50" stroke="#8B7355" stroke-width="1.5" fill="none" />
+        </symbol>
+        <symbol id="rice-indica" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="40" ry="12" fill="#FFFACD" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="20" y1="50" x2="80" y2="50" stroke="#8B7355" stroke-width="1" />
+            <line x1="20" y1="55" x2="80" y2="55" stroke="#8B7355" stroke-width="1" />
+            <line x1="20" y1="60" x2="80" y2="60" stroke="#8B7355" stroke-width="1" />
+            <line x1="50" y1="45" x2="50" y2="65" stroke="#8B7355" stroke-width="1" />
+        </symbol>
+    </svg>
+
+    <!-- 顶部固定导航 -->
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li>
+            <li><a href="codex.html" class="nav-item active"><span class="nav-item-num">01</span>谷种图鉴</a></li>
+            <li><a href="field-notes.html" class="nav-item"><span class="nav-item-num">02</span>乡野手记</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-hero-tag">SEED CODEX · 01</div>
+            <h1 class="page-hero-title">谷种图鉴</h1>
+            <p class="page-hero-subtitle">稻 · 一脉千年的乡土血脉</p>
+            <div class="page-hero-deco">
+                <span>十二品稻种 · 五阶成长 · 二十四节气</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 阶段时间线 -->
+    <section class="page-section">
+        <h2 class="page-section-title">壹 · 谷种五阶</h2>
+        <p class="page-section-sub">FIVE STAGES OF GROWTH · 100-150 DAYS</p>
+
+        <div class="codex-stage-bar">
+            <div class="codex-stage-item">
+                <div class="stage-num">STAGE 01</div>
+                <svg class="stage-icon">
+                    <use href="#seed-dry"></use>
+                </svg>
+                <div class="stage-name">干谷种子</div>
+                <div class="stage-days">休眠期 6-12 月</div>
+            </div>
+            <div class="codex-stage-item">
+                <div class="stage-num">STAGE 02</div>
+                <svg class="stage-icon">
+                    <use href="#seed-sprouting"></use>
+                </svg>
+                <div class="stage-name">破土发芽</div>
+                <div class="stage-days">3-7 天</div>
+            </div>
+            <div class="codex-stage-item">
+                <div class="stage-num">STAGE 03</div>
+                <svg class="stage-icon">
+                    <use href="#seedling"></use>
+                </svg>
+                <div class="stage-name">青嫩稻苗</div>
+                <div class="stage-days">30-45 天</div>
+            </div>
+            <div class="codex-stage-item">
+                <div class="stage-num">STAGE 04</div>
+                <svg class="stage-icon">
+                    <use href="#growing-plant"></use>
+                </svg>
+                <div class="stage-name">抽穗稻株</div>
+                <div class="stage-days">60-80 天</div>
+            </div>
+            <div class="codex-stage-item">
+                <div class="stage-num">STAGE 05</div>
+                <svg class="stage-icon">
+                    <use href="#mature-golden"></use>
+                </svg>
+                <div class="stage-name">成熟金穗</div>
+                <div class="stage-days">100-150 天</div>
+            </div>
+        </div>
+
+        <!-- 稻种矩阵 -->
+        <h2 class="page-section-title">贰 · 十二品稻种</h2>
+        <p class="page-section-sub">TWELVE CULTIVARS · 南北各异 · 各有风土</p>
+
+        <div class="codex-grid">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-nanjing"></use>
+                            </svg>
+                            <span class="codex-card-tag">JAPONICA</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">南粳 9108</h3>
+                            <div class="codex-card-latin">Oryza sativa L. japonica</div>
+                            <div class="codex-card-meta">
+                                <span>江苏</span><span>粳稻</span><span>2013 审定</span>
+                            </div>
+                            <p class="codex-card-desc">江苏农科院培育，米粒圆润饱满，蒸煮后软糯香甜，是江南饭桌上的主角。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">南粳 9108</h3>
+                            <div class="codex-card-latin">Oryza sativa L. japonica</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>属迟熟中粳稻品种，全生育期155天左右。株型紧凑，分蘖性较强，穗型较大，着粒较密。</p>
+                                <p><strong>品质：</strong>米粒晶莹剔透，垩白率低，口感软糯有弹性，冷饭不回生，适合制作寿司、饭团等日式料理。</p>
+                                <p><strong>产地：</strong>江苏、安徽、上海等地广泛种植，是优质食味米的代表品种。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-simiao"></use>
+                            </svg>
+                            <span class="codex-card-tag">INDICA</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">丝苗米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. indica</div>
+                            <div class="codex-card-meta">
+                                <span>广东</span><span>籼稻</span><span>明代起</span>
+                            </div>
+                            <p class="codex-card-desc">广东增城特产，米粒细长苗条似丝，素有"米中碧玉"之誉，焖饭满屋生香。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">丝苗米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. indica</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>米粒细长苗条，长宽比达3.5:1，晶莹剔透如玉。</p>
+                                <p><strong>品质：</strong>煮饭松软有弹性，饭味香浓，冷饭不回生，被誉为"米中碧玉"。</p>
+                                <p><strong>文化：</strong>自明代起便是皇室贡品，增城丝苗米制作的煲仔饭堪称一绝。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-red"></use>
+                            </svg>
+                            <span class="codex-card-tag">HEIRLOOM</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">红 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. red rice</div>
+                            <div class="codex-card-meta">
+                                <span>云南</span><span>红米</span><span>千年古种</span>
+                            </div>
+                            <p class="codex-card-desc">哈尼梯田千年驯化的古种，外皮赤红，富含花青素与铁元素，是高原上的"血米"。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">红 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. red rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>外皮呈紫红色，富含花青素、铁、锌等微量元素。</p>
+                                <p><strong>营养：</strong>抗氧化能力强，膳食纤维丰富，是天然的健康食品。</p>
+                                <p><strong>文化：</strong>哈尼族千年稻作文化的活化石，梯田红米酿造的米酒风味独特。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-black"></use>
+                            </svg>
+                            <span class="codex-card-tag">HEIRLOOM</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">黑 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. black rice</div>
+                            <div class="codex-card-meta">
+                                <span>陕西</span><span>黑米</span><span>汉代起</span>
+                            </div>
+                            <p class="codex-card-desc">洋县黑米古称"粳谷奴"，自汉代起为皇室贡品，外墨内紫，米中珍品。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">黑 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. black rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>外皮乌黑发亮，内心洁白或淡紫，又称"紫米"。</p>
+                                <p><strong>历史：</strong>陕西洋县特产，始于西汉，曾为皇室贡品，李时珍《本草纲目》有载。</p>
+                                <p><strong>用途：</strong>煮粥、蒸饭皆宜，也可制作黑米糕、黑米酒等特色食品。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-glutinous"></use>
+                            </svg>
+                            <span class="codex-card-tag">GLUTINOUS</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">糯 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. glutinosa</div>
+                            <div class="codex-card-meta">
+                                <span>江南</span><span>糯稻</span><span>端午必备</span>
+                            </div>
+                            <p class="codex-card-desc">江南糯稻色泽乳白、黏糯香甜，裹粽酿酒无一不能，是节庆与日常的双重主角。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">糯 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. glutinosa</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>米粒饱满，乳白色，支链淀粉含量高，黏性极强。</p>
+                                <p><strong>用途：</strong>包粽子、做年糕、酿米酒、打糍粑，是节庆必备食材。</p>
+                                <p><strong>文化：</strong>江南糯米酒、宁波汤圆、四川醪糟，皆是糯米杰作。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-sea"></use>
+                            </svg>
+                            <span class="codex-card-tag">NEW</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">海水稻</h3>
+                            <div class="codex-card-latin">Oryza sativa L. saline-tolerant</div>
+                            <div class="codex-card-meta">
+                                <span>青岛</span><span>耐盐碱</span><span>2017 培育</span>
+                            </div>
+                            <p class="codex-card-desc">袁隆平团队研发，能在含盐 0.3% 的滩涂生长，让亿万亩盐碱地变良田。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">海水稻</h3>
+                            <div class="codex-card-latin">Oryza sativa L. saline-tolerant</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>具有耐盐碱、耐涝、抗病等特性，可在海边滩涂种植。</p>
+                                <p><strong>意义：</strong>袁隆平院士团队研发，有望让中国15亿亩盐碱地变为粮仓。</p>
+                                <p><strong>前景：</strong>2020年亩产突破800公斤，已在多地大面积推广种植。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-purple"></use>
+                            </svg>
+                            <span class="codex-card-tag">HEIRLOOM</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">紫 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. purple rice</div>
+                            <div class="codex-card-meta">
+                                <span>贵州</span><span>紫糯</span><span>苗岭古种</span>
+                            </div>
+                            <p class="codex-card-desc">苗岭山区古传紫米，颗粒紫黑油亮，蒸熟后异香扑鼻，是苗家"接亲米"。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">紫 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. purple rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>颗粒饱满，色泽紫黑油亮，糯性强，蒸熟后呈深紫色。</p>
+                                <p><strong>文化：</strong>苗族传统"接亲米"，婚礼必备，象征吉祥富贵。</p>
+                                <p><strong>营养：</strong>富含花青素，营养价值高，被誉为"米中贵族"。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-upland"></use>
+                            </svg>
+                            <span class="codex-card-tag">DROUGHT</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">旱 稻</h3>
+                            <div class="codex-card-latin">Oryza sativa L. upland rice</div>
+                            <div class="codex-card-meta">
+                                <span>西南</span><span>陆稻</span><span>山地驯化</span>
+                            </div>
+                            <p class="codex-card-desc">山地驯化的耐旱稻种，无需水田，山坡旱地皆可生长，是山地农人的智慧之选。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">旱 稻</h3>
+                            <div class="codex-card-latin">Oryza sativa L. upland rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>耐旱、耐贫瘠，无需水田灌溉，适合山地种植。</p>
+                                <p><strong>历史：</strong>中国西南山区传统稻种，是山地农耕文化的结晶。</p>
+                                <p><strong>价值：</strong>保障山区粮食安全，保护生物多样性的重要种质资源。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-ivory"></use>
+                            </svg>
+                            <span class="codex-card-tag">JAPONICA</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">象牙米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. ivory rice</div>
+                            <div class="codex-card-meta">
+                                <span>东北</span><span>粳稻</span><span>稀有种</span>
+                            </div>
+                            <p class="codex-card-desc">东北黑土地培育，米粒修长白皙如象牙，口感弹韧，是东北米中的"颜值担当"。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">象牙米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. ivory rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>米粒修长，色泽乳白如玉，透明度高，外观极佳。</p>
+                                <p><strong>品质：</strong>口感弹韧有嚼劲，米饭晶莹剔透，冷饭口感依然Q弹。</p>
+                                <p><strong>产地：</strong>东北黑土地特产，因产量较低而显珍贵。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-brown"></use>
+                            </svg>
+                            <span class="codex-card-tag">WHOLE</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">糙 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. brown rice</div>
+                            <div class="codex-card-meta">
+                                <span>通用</span><span>全谷物</span><span>营养米</span>
+                            </div>
+                            <p class="codex-card-desc">仅脱去外壳保留麸皮与胚芽的"未精米"，富含膳食纤维，是现代健康饮食的优选。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">糙 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. brown rice</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>保留稻壳、麸皮和胚芽，呈棕褐色，口感较粗。</p>
+                                <p><strong>营养：</strong>膳食纤维含量是白米的3倍，富含B族维生素和矿物质。</p>
+                                <p><strong>建议：</strong>提前浸泡2-4小时再烹饪，口感更佳。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-japonica"></use>
+                            </svg>
+                            <span class="codex-card-tag">JAPONICA</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">粳 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. japonica</div>
+                            <div class="codex-card-meta">
+                                <span>北方</span><span>粳稻</span><span>主食种</span>
+                            </div>
+                            <p class="codex-card-desc">圆粒饱满，黏性适中，蒸饭软而不烂，是北方人最熟悉的"那碗米"。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">粳 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. japonica</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>米粒短圆，支链淀粉含量高，蒸煮后黏性适中。</p>
+                                <p><strong>分布：</strong>主要种植于北方地区，东北大米是其中的佼佼者。</p>
+                                <p><strong>用途：</strong>蒸米饭、做粥、制作寿司、饭团等。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="codex-card flip-card-front">
+                        <div class="codex-card-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#rice-indica"></use>
+                            </svg>
+                            <span class="codex-card-tag">INDICA</span>
+                        </div>
+                        <div class="codex-card-body">
+                            <h3 class="codex-card-name">籼 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. indica</div>
+                            <div class="codex-card-meta">
+                                <span>南方</span><span>籼稻</span><span>主粮种</span>
+                            </div>
+                            <p class="codex-card-desc">长粒型籼米，黏度低、出饭率高，南方人最熟悉的"那碗饭"，南国餐桌的当家米。</p>
+                        </div>
+                    </div>
+                    <div class="flip-card-back-wrap">
+                        <div class="codex-card-back-inner">
+                            <h3 class="codex-card-name">籼 米</h3>
+                            <div class="codex-card-latin">Oryza sativa L. indica</div>
+                            <div class="codex-card-detail">
+                                <p><strong>特性：</strong>米粒细长，直链淀粉含量高，蒸煮后米饭蓬松干爽。</p>
+                                <p><strong>分布：</strong>主要种植于南方地区，适应高温多雨气候。</p>
+                                <p><strong>用途：</strong>炒饭、煲仔饭、米粉、年糕等传统美食的首选。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 节气图谱 -->
+        <h2 class="page-section-title">叁 · 二十四节气稻事</h2>
+        <p class="page-section-sub">24 SOLAR TERMS · 稻事即历法</p>
+
+        <div class="codex-solar-grid">
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">立春</div>
+                        <div class="solar-task">备耕</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>立春</strong>
+                            <p>万物复苏，农人开始整修农具，准备种子，为新一年的耕种做准备。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">雨水</div>
+                        <div class="solar-task">育苗</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>雨水</strong>
+                            <p>春雨滋润，水稻育苗，秧苗在温暖水田破土而出。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">惊蛰</div>
+                        <div class="solar-task">晒种</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>惊蛰</strong>
+                            <p>春雷惊蛰，农人翻晒谷种，确保发芽率。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">春分</div>
+                        <div class="solar-task">催芽</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>春分</strong>
+                            <p>昼夜平分，气温回升，温水催芽备育秧。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">清明</div>
+                        <div class="solar-task">秧苗</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>清明</strong>
+                            <p>清明雨纷纷，秧苗长势喜人，铺满田间。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">谷雨</div>
+                        <div class="solar-task">插秧</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>谷雨</strong>
+                            <p>谷雨前后，秧苗移栽水田，开始稻作。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">立夏</div>
+                        <div class="solar-task">分蘖</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>立夏</strong>
+                            <p>立夏开始，水稻分蘖，稻田变得茂密。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">小满</div>
+                        <div class="solar-task">耘田</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>小满</strong>
+                            <p>小满不满，干断田坎。农人忙着耘田除草，保证稻田通风透光。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">芒种</div>
+                        <div class="solar-task">夏收夏种</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>芒种</strong>
+                            <p>芒种连收带种，收割早稻播种晚稻。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">夏至</div>
+                        <div class="solar-task">拔节</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>夏至</strong>
+                            <p>白天最长，水稻进入拔节期，快速长高，茎秆变得粗壮有力。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">小暑</div>
+                        <div class="solar-task">孕穗</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>小暑</strong>
+                            <p>小暑炎热，水稻孕穗，即将抽穗扬花。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">大暑</div>
+                        <div class="solar-task">抽穗</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>大暑</strong>
+                            <p>大暑最热，稻穗抽出，一片金黄稻浪。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">立秋</div>
+                        <div class="solar-task">灌浆</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>立秋</strong>
+                            <p>立秋开始，水稻灌浆，米粒逐渐饱满。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">处暑</div>
+                        <div class="solar-task">结实</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>处暑</strong>
+                            <p>"处暑满田黄"，稻穗完全成熟，金黄一片，丰收在望。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">白露</div>
+                        <div class="solar-task">开镰</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>白露</strong>
+                            <p>清晨露水变白，农人开始开镰收割，金色的稻穗装满箩筐。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">秋分</div>
+                        <div class="solar-task">收割</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>秋分</strong>
+                            <p>昼夜平分，正是收割的黄金时期，田野里一片繁忙的丰收景象。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">寒露</div>
+                        <div class="solar-task">晒谷</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>寒露</strong>
+                            <p>寒露变凉，翻晒稻谷，充分干燥储存。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">霜降</div>
+                        <div class="solar-task">入仓</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>霜降</strong>
+                            <p>霜降开始，稻谷入仓，堆满金黄粮食。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">立冬</div>
+                        <div class="solar-task">碾米</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>立冬</strong>
+                            <p>冬天开始，用碾米机将稻谷加工成白米，准备过冬的口粮。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">小雪</div>
+                        <div class="solar-task">藏种</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>小雪</strong>
+                            <p>开始下雪，精选优质稻谷作为来年的种子，妥善保存。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">大雪</div>
+                        <div class="solar-task">修农具</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>大雪</strong>
+                            <p>大雪纷飞，农闲时节正好修理农具，为来年春耕做准备。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">冬至</div>
+                        <div class="solar-task">休耕</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>冬至</strong>
+                            <p>白天最短，稻田休养生息，积蓄地力，等待春天的到来。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">小寒</div>
+                        <div class="solar-task">积肥</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>小寒</strong>
+                            <p>天气寒冷，农人积制农家肥，为稻田增添肥力。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="solar-flip-card">
+                <div class="solar-flip-inner">
+                    <div class="codex-solar-item solar-front">
+                        <div class="solar-name">大寒</div>
+                        <div class="solar-task">备耕</div>
+                    </div>
+                    <div class="codex-solar-item solar-back">
+                        <div class="solar-detail">
+                            <strong>大寒</strong>
+                            <p>大寒最冷，检查种子农具，备耕迎新年。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <div class="page-footer-emblem">
+            <span>薪脉</span><span class="sep">·</span><span>谷种图鉴</span><span class="sep">·</span><span>一粟承乡野</span>
+        </div>
+        <div class="page-footer-copy">
+            © 2026 NCDA · 谷种图鉴页 · <a href="index.html">回到卷轴首页</a>
+        </div>
+    </footer>
+
+    <script>
+        // 顶部导航滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // 移动端导航
+        const toggle = document.getElementById('navToggle');
+        const list = document.querySelector('.nav-list');
+        if (toggle && list) {
+            toggle.addEventListener('click', () => list.classList.toggle('open'));
+        }
+
+        // 谷种卡片点击翻转
+        document.querySelectorAll('.flip-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                card.classList.toggle('flipped');
+                const name = card.querySelector('.codex-card-name')?.textContent || '谷种';
+                showCodexToast('✦ ' + name);
+            });
+        });
+
+        // 节气卡片点击翻转
+        document.querySelectorAll('.solar-flip-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                card.classList.toggle('flipped');
+                const name = card.querySelector('.solar-name')?.textContent || '节气';
+                showCodexToast('✦ ' + name);
+            });
+        });
+
+        function showCodexToast(text) {
+            const t = document.createElement('div');
+            t.textContent = text;
+            t.style.cssText = `
+                position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+                background: #1a1a1a; color: #FFD54F; padding: 12px 28px;
+                border: 3px solid #FFD54F; border-radius: 30px;
+                font-family: 'STKaiti', serif; font-weight: 900; letter-spacing: 4px;
+                z-index: 9999; box-shadow: 4px 4px 0 #FFD54F;
+            `;
+            document.body.appendChild(t);
+            t.animate([
+                { opacity: 0, transform: 'translate(-50%, -20px)' },
+                { opacity: 1, transform: 'translate(-50%, 0)' },
+                { opacity: 0, transform: 'translate(-50%, -20px)' }
+            ], { duration: 1600, easing: 'ease-out' });
+            setTimeout(() => t.remove(), 1700);
+        }
+    </script>
+</body>
+
+</html>

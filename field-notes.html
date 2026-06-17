@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乡野手记 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <!-- 非遗插画 12 种 -->
+        <symbol id="art-papercut" viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" fill="#FFE4B5" stroke="#1a1a1a" stroke-width="3" />
+            <circle cx="50" cy="30" r="8" fill="#E53935" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M30 50 L40 70 L50 55 L60 70 L70 50" stroke="#1a1a1a" stroke-width="2" fill="none" />
+            <path d="M25 60 L75 60" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M35 75 L65 75" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="art-bamboo" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#C8A165" stroke="#1a1a1a" stroke-width="3" />
+            <ellipse cx="50" cy="50" rx="35" ry="20" fill="none" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="50" cy="40" rx="35" ry="20" fill="none" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="50" cy="30" rx="35" ry="20" fill="none" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M30 30 L70 30" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M30 50 L70 50" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M30 70 L70 70" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="art-harvest" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="80" rx="45" ry="10" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M20 80 L30 50" stroke="#FFD54F" stroke-width="3" />
+            <path d="M40 80 L50 45" stroke="#FFD54F" stroke-width="3" />
+            <path d="M60 80 L70 50" stroke="#FFD54F" stroke-width="3" />
+            <path d="M80 80 L85 55" stroke="#FFD54F" stroke-width="3" />
+            <ellipse cx="30" cy="50" rx="6" ry="3" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5"
+                transform="rotate(-30 30 50)" />
+            <ellipse cx="50" cy="45" rx="6" ry="3" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="70" cy="50" rx="6" ry="3" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5"
+                transform="rotate(30 70 50)" />
+        </symbol>
+        <symbol id="art-straw" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="30" ry="20" fill="#E8D5A8" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M30 55 Q35 45 30 35 Q35 30 32 25" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M40 55 Q45 45 42 35 Q47 30 44 25" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M50 55 Q55 45 52 35 Q57 30 54 25" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M60 55 Q65 45 62 35 Q67 30 64 25" stroke="#8B7355" stroke-width="2" fill="none" />
+            <path d="M70 55 Q75 45 70 35 Q75 30 72 25" stroke="#8B7355" stroke-width="2" fill="none" />
+        </symbol>
+        <symbol id="art-indigo" viewBox="0 0 100 100">
+            <rect x="20" y="30" width="60" height="50" fill="#3F51B5" stroke="#1a1a1a" stroke-width="3" />
+            <circle cx="50" cy="55" r="18" fill="#5C6BC0" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M30 40 L70 40" stroke="#1a1a1a" stroke-width="1.5" />
+            <path d="M30 70 L70 70" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="50" cy="20" rx="8" ry="4" fill="#7986CB" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="art-woodcut" viewBox="0 0 100 100">
+            <rect x="15" y="15" width="70" height="70" fill="#FFE4B5" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M30 70 L50 30 L70 70 Z" fill="none" stroke="#1a1a1a" stroke-width="2.5" />
+            <line x1="40" y1="50" x2="60" y2="50" stroke="#1a1a1a" stroke-width="2" />
+            <line x1="35" y1="60" x2="65" y2="60" stroke="#1a1a1a" stroke-width="2" />
+            <line x1="25" y1="25" x2="35" y2="35" stroke="#1a1a1a" stroke-width="1.5" />
+            <line x1="65" y1="25" x2="75" y2="35" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="art-proverb" viewBox="0 0 100 100">
+            <rect x="20" y="25" width="60" height="50" fill="#FFF8E1" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="50" y1="25" x2="50" y2="75" stroke="#1a1a1a" stroke-width="2" />
+            <text x="35" y="50" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">春耕</text>
+            <text x="65" y="50" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">秋收</text>
+            <circle cx="50" cy="50" r="3" fill="#E53935" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <symbol id="art-stove" viewBox="0 0 100 100">
+            <rect x="20" y="50" width="60" height="35" fill="#8D6E63" stroke="#1a1a1a" stroke-width="3" />
+            <rect x="30" y="60" width="40" height="20" fill="#5D4037" stroke="#1a1a1a" stroke-width="2" />
+            <circle cx="50" cy="40" r="12" fill="#FF7043" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M44 40 Q50 30 56 40" stroke="#1a1a1a" stroke-width="2" fill="none" />
+        </symbol>
+        <symbol id="art-thresher" viewBox="0 0 100 100">
+            <rect x="15" y="50" width="70" height="30" fill="#8D6E63" stroke="#1a1a1a" stroke-width="3" />
+            <circle cx="30" cy="65" r="10" fill="#A1887F" stroke="#1a1a1a" stroke-width="2" />
+            <circle cx="70" cy="65" r="10" fill="#A1887F" stroke="#1a1a1a" stroke-width="2" />
+            <line x1="30" y1="55" x2="70" y2="55" stroke="#1a1a1a" stroke-width="2" />
+            <line x1="40" y1="40" x2="40" y2="50" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="60" y1="40" x2="60" y2="50" stroke="#1a1a1a" stroke-width="3" />
+            <ellipse cx="50" cy="30" rx="20" ry="8" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="art-ricefield" viewBox="0 0 100 100">
+            <rect x="10" y="60" width="80" height="30" fill="#66BB6A" stroke="#1a1a1a" stroke-width="3" />
+            <ellipse cx="30" cy="50" rx="12" ry="6" fill="#E53935" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="50" cy="45" rx="12" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="70" cy="50" rx="12" ry="6" fill="#42A5F5" stroke="#1a1a1a" stroke-width="2" />
+            <text x="30" y="53" font-size="10" font-weight="900" fill="#1a1a1a" text-anchor="middle">丰</text>
+            <text x="50" y="48" font-size="10" font-weight="900" fill="#1a1a1a" text-anchor="middle">年</text>
+        </symbol>
+        <symbol id="art-granary" viewBox="0 0 100 100">
+            <rect x="20" y="40" width="60" height="50" fill="#A1887F" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M20 40 L50 25 L80 40 Z" fill="#5D4037" stroke="#1a1a1a" stroke-width="3" />
+            <rect x="40" y="60" width="20" height="30" fill="#5D4037" stroke="#1a1a1a" stroke-width="2" />
+            <circle cx="50" cy="75" r="3" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+            <line x1="20" y1="55" x2="80" y2="55" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <symbol id="art-four-arts" viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" fill="#FFF8E1" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="50" y1="10" x2="50" y2="90" stroke="#1a1a1a" stroke-width="1.5" />
+            <line x1="10" y1="50" x2="90" y2="50" stroke="#1a1a1a" stroke-width="1.5" />
+            <text x="30" y="35" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">渔</text>
+            <text x="70" y="35" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">樵</text>
+            <text x="30" y="75" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">耕</text>
+            <text x="70" y="75" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">读</text>
+        </symbol>
+    </svg>
+
+    <!-- 顶部固定导航 -->
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li>
+            <li><a href="codex.html" class="nav-item"><span class="nav-item-num">01</span>谷种图鉴</a></li>
+            <li><a href="field-notes.html" class="nav-item active"><span class="nav-item-num">02</span>乡野手记</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero" style="background: linear-gradient(135deg, #FFE0B2 0%, #FF8A65 50%, #6D4C41 100%);">
+        <div class="page-hero-inner">
+            <div class="page-hero-tag">FIELD NOTES · 02</div>
+            <h1 class="page-hero-title">乡野手记</h1>
+            <p class="page-hero-subtitle">拾遗 · 十二则乡土非遗手记</p>
+            <div class="page-hero-deco">
+                <span>从剪纸到谷仓 · 从渔樵耕读到二十四节气</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <!-- 地域分布图 -->
+        <h2 class="page-section-title">壹 · 地域分布</h2>
+        <p class="page-section-sub">GEOGRAPHIC MAP · 乡土非遗在中国</p>
+
+        <div class="field-map">
+            <h3 class="field-map-title">寻 乡 地 图</h3>
+            <p class="field-map-sub">点击图钉查看当地非遗手记</p>
+            <div class="field-map-svg-wrap">
+                <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 中国轮廓简图 -->
+                    <path
+                        d="M120,180 Q150,150 200,160 L280,140 Q340,130 400,140 L480,130 Q560,140 620,160 L680,200 Q700,260 690,320 L670,380 Q650,440 600,470 L520,490 Q440,500 360,490 L280,470 Q200,450 160,400 L130,340 Q110,260 120,180 Z"
+                        fill="#FFF8E1" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" />
+                    <!-- 长江 -->
+                    <path d="M150,360 Q280,380 400,360 Q520,340 650,360" stroke="#29B6F6" stroke-width="3" fill="none"
+                        stroke-dasharray="4 2" />
+                    <text x="700" y="360" font-size="12" font-weight="700" fill="#1976D2">长江</text>
+                    <!-- 黄河 -->
+                    <path d="M180,280 Q300,260 420,290 Q540,310 620,290" stroke="#FFA726" stroke-width="3" fill="none"
+                        stroke-dasharray="4 2" />
+                    <text x="130" y="255" font-size="12" font-weight="700" fill="#E65100">黄河</text>
+
+                    <!-- 省份标注 -->
+                    <text x="200" y="180" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">新
+                        疆</text>
+                    <text x="280" y="200" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">甘
+                        肃</text>
+                    <text x="370" y="200" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">宁
+                        夏</text>
+                    <text x="440" y="170" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">内
+                        蒙</text>
+                    <text x="570" y="170" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">东
+                        北</text>
+                    <text x="320" y="270" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">陕
+                        西</text>
+                    <text x="240" y="320" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">四
+                        川</text>
+                    <text x="370" y="320" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">湖
+                        北</text>
+                    <text x="500" y="310" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">山
+                        东</text>
+                    <text x="620" y="290" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">江
+                        苏</text>
+                    <text x="430" y="400" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">湖
+                        南</text>
+                    <text x="530" y="400" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">江
+                        西</text>
+                    <text x="600" y="400" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">福
+                        建</text>
+                    <text x="350" y="450" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">贵
+                        州</text>
+                    <text x="430" y="470" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">广
+                        西</text>
+                    <text x="540" y="470" font-size="14" font-weight="700" fill="#5D4037" text-anchor="middle">广
+                        东</text>
+
+                    <!-- 12 个非遗图钉 -->
+                    <g class="field-map-pin" data-name="陕北剪纸" data-region="陕西">
+                        <circle cx="320" cy="235" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="320" y="240" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">1</text>
+                    </g>
+                    <g class="field-map-pin" data-name="四川竹编" data-region="四川">
+                        <circle cx="240" cy="290" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="240" y="295" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">2</text>
+                    </g>
+                    <g class="field-map-pin" data-name="江南稻作" data-region="江苏">
+                        <circle cx="620" cy="260" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="620" y="265" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">3</text>
+                    </g>
+                    <g class="field-map-pin" data-name="山东草编" data-region="山东">
+                        <circle cx="500" cy="275" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="500" y="280" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">4</text>
+                    </g>
+                    <g class="field-map-pin" data-name="贵州蜡染" data-region="贵州">
+                        <circle cx="350" cy="410" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="350" y="415" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">5</text>
+                    </g>
+                    <g class="field-map-pin" data-name="桃花坞木刻" data-region="江苏">
+                        <circle cx="650" cy="265" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="650" y="270" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">6</text>
+                    </g>
+                    <g class="field-map-pin" data-name="农谚口述" data-region="湖北">
+                        <circle cx="370" cy="295" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="370" y="300" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">7</text>
+                    </g>
+                    <g class="field-map-pin" data-name="湘西灶画" data-region="湖南">
+                        <circle cx="430" cy="375" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="430" y="380" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">8</text>
+                    </g>
+                    <g class="field-map-pin" data-name="打谷机演变" data-region="东北">
+                        <circle cx="570" cy="140" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="570" y="145" font-size="14" font-weight="900" fill="#FFF" text-anchor="middle">9</text>
+                    </g>
+                    <g class="field-map-pin" data-name="稻田艺术" data-region="广西">
+                        <circle cx="430" cy="440" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="430" y="445" font-size="14" font-weight="900" fill="#FFF"
+                            text-anchor="middle">10</text>
+                    </g>
+                    <g class="field-map-pin" data-name="福建土楼谷仓" data-region="福建">
+                        <circle cx="600" cy="375" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="600" y="380" font-size="14" font-weight="900" fill="#FFF"
+                            text-anchor="middle">11</text>
+                    </g>
+                    <g class="field-map-pin" data-name="徽州耕读" data-region="安徽">
+                        <circle cx="490" cy="255" r="14" fill="#E53935" stroke="#1a1a1a" stroke-width="3" />
+                        <text x="490" y="260" font-size="14" font-weight="900" fill="#FFF"
+                            text-anchor="middle">12</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 12 张手记卡片 -->
+        <h2 class="page-section-title">贰 · 手记拾遗</h2>
+        <p class="page-section-sub">12 FIELD NOTES · 每一则都是一段乡土记忆</p>
+
+        <div class="field-notes-grid">
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-papercut"></use>
+                            </svg>
+                            <div class="field-note-num">壹</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">农耕剪纸</h3>
+                            <div class="field-note-region">SHANXI · 陕北</div>
+                            <p class="field-note-text">以稻穗、谷粒、丰收为母题，一把剪刀剪出整片金黄麦浪，是陕北婆姨最擅长的窗花手艺。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2008</span><span>✦ 活化中</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">农耕剪纸</h3>
+                            <div class="field-note-region">SHANXI · 陕北</div>
+                            <div class="field-note-detail">
+                                <p>陕北剪纸是黄土高原上的艺术瑰宝，剪纸艺人用一把剪刀、一张红纸，就能剪出栩栩如生的花鸟虫鱼、五谷丰登的丰收图景。</p>
+                                <p>稻穗、谷粒、农舍、耕牛是常见的剪纸题材，这些作品既装点着农家的窗棂，也承载着人们对丰收的期盼。</p>
+                                <p>2008年，陕北剪纸被列入国家级非物质文化遗产名录，成为中华民族珍贵的文化遗产。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-bamboo"></use>
+                            </svg>
+                            <div class="field-note-num">贰</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">谷器竹编</h3>
+                            <div class="field-note-region">SICHUAN · 四川</div>
+                            <p class="field-note-text">道明竹编，匠人指尖翻飞，箩筐、簸箕、谷筛在手下成型。一根细竹，承起五谷之重。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2014</span><span>✦ 匠人传承</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">谷器竹编</h3>
+                            <div class="field-note-region">SICHUAN · 四川</div>
+                            <div class="field-note-detail">
+                                <p>四川道明镇是著名的"竹编之乡"，这里的竹编技艺可追溯至清代。匠人们用慈竹为原料，经过破竹、刮青、分层等多道工序。</p>
+                                <p>谷箩、簸箕、米筛、竹篓等农用器具是竹编的主要产品，这些器具轻便耐用，是农家必备的生产生活工具。</p>
+                                <p>如今，道明竹编不仅是实用工具，更成为精美的工艺品，远销海内外。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-harvest"></use>
+                            </svg>
+                            <div class="field-note-num">叁</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">秋收晒谷</h3>
+                            <div class="field-note-region">JIANGSU · 江南</div>
+                            <p class="field-note-text">金秋十月，村前晒场铺满新谷，耙齿翻动间金沙倾泻，是江南最温暖最饱满的丰收图景。</p>
+                            <div class="field-note-foot">
+                                <span>民俗节令</span><span>✦ 季节性</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">秋收晒谷</h3>
+                            <div class="field-note-region">JIANGSU · 江南</div>
+                            <div class="field-note-detail">
+                                <p>江南水乡的秋收时节，家家户户门前的晒谷场上铺满金黄的稻谷，阳光洒落，闪烁着丰收的光芒。</p>
+                                <p>农人用木耙翻动谷粒，让每一粒稻谷都能均匀接受阳光的洗礼，晒干后的稻谷才能入仓储存。</p>
+                                <p>晒谷场上的欢声笑语、稻香弥漫，构成了江南秋天最温暖的记忆。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-straw"></use>
+                            </svg>
+                            <div class="field-note-num">肆</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">草编技艺</h3>
+                            <div class="field-note-region">SHANDONG · 山东</div>
+                            <p class="field-note-text">麦秆、蒲草、玉米皮，在掖县妇女手中化身为草帽、凉席、提篮，变废为宝的乡野智慧。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2008</span><span>✦ 出口创汇</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">草编技艺</h3>
+                            <div class="field-note-region">SHANDONG · 山东</div>
+                            <div class="field-note-detail">
+                                <p>山东莱州草编历史悠久，以麦秆、蒲草、玉米皮等天然材料编织各种生活用品。</p>
+                                <p>草帽、草席、草篮、草垫等产品工艺精湛，既实用又美观，曾远销欧美等国家，是重要的出口创汇产品。</p>
+                                <p>草编技艺不仅变废为宝，更体现了劳动人民的智慧和对美好生活的追求。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-indigo"></use>
+                            </svg>
+                            <div class="field-note-num">伍</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">蜡染扎染</h3>
+                            <div class="field-note-region">GUIZHOU · 贵州</div>
+                            <p class="field-note-text">苗族蜡刀蘸熔蜡，在白布上勾勒稻田纹理，浸染后蜡去纹现，蓝白之间藏着千年迁徙的纹样密码。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2006</span><span>✦ 文创活化</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">蜡染扎染</h3>
+                            <div class="field-note-region">GUIZHOU · 贵州</div>
+                            <div class="field-note-detail">
+                                <p>贵州苗族蜡染是中华民族古老的民间工艺，苗族妇女用铜制蜡刀蘸上融化的蜂蜡，在白布上绘制精美图案。</p>
+                                <p>稻田、鱼、蝴蝶、铜鼓等图案承载着苗族的历史记忆和文化信仰，蓝白相间的纹样中藏着千年迁徙的密码。</p>
+                                <p>2006年，苗族蜡染技艺被列入国家级非物质文化遗产名录。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-woodcut"></use>
+                            </svg>
+                            <div class="field-note-num">陆</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">桃花坞木刻</h3>
+                            <div class="field-note-region">JIANGSU · 苏州</div>
+                            <p class="field-note-text">明清四大年画之一，刻刀下的"姑苏城外稻满畦"年画，曾随商船远渡重洋，影响日本浮世绘。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2006</span><span>✦ 国际影响</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">桃花坞木刻</h3>
+                            <div class="field-note-region">JIANGSU · 苏州</div>
+                            <div class="field-note-detail">
+                                <p>苏州桃花坞木刻年画是中国四大年画之一，始于明代，盛于清代，以构图饱满、色彩鲜艳著称。</p>
+                                <p>"姑苏城外稻满畦"、"渔樵耕读"等题材反映了江南水乡的生活风貌，作品曾随商船远销海外。</p>
+                                <p>桃花坞木刻对日本浮世绘产生了重要影响，是中外文化交流的重要载体。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-proverb"></use>
+                            </svg>
+                            <div class="field-note-num">柒</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">农谚口述史</h3>
+                            <div class="field-note-region">HUBEI · 湖北</div>
+                            <p class="field-note-text">"清明前后，种瓜点豆"、"立夏不下，犁耙高挂"，代代口耳相传的农谚，是乡土中国的口头农学。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2011</span><span>✦ 录音整理</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">农谚口述史</h3>
+                            <div class="field-note-region">HUBEI · 湖北</div>
+                            <div class="field-note-detail">
+                                <p>农谚是劳动人民在长期生产实践中总结的经验结晶，是乡土中国的"口头农学"。</p>
+                                <p>"清明前后，种瓜点豆"、"立夏不下，犁耙高挂"、"瑞雪兆丰年"等农谚蕴含着丰富的气象学、农学知识。</p>
+                                <p>这些口耳相传的智慧代代传承，记录着人与自然和谐共处的生存智慧。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-stove"></use>
+                            </svg>
+                            <div class="field-note-num">捌</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">湘西灶台画</h3>
+                            <div class="field-note-region">HUNAN · 湘西</div>
+                            <p class="field-note-text">土家、苗家灶台上的红绿彩绘，鱼跃龙门、五谷丰登，是烟火之上的乡土美学。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2010</span><span>✦ 民居保护</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">湘西灶台画</h3>
+                            <div class="field-note-region">HUNAN · 湘西</div>
+                            <div class="field-note-detail">
+                                <p>湘西土家族、苗族的灶台画是独特的民间艺术，在厨房的灶台上绘制各种吉祥图案。</p>
+                                <p>鱼跃龙门、五谷丰登、麒麟送子等图案色彩鲜艳、寓意吉祥，既是对美好生活的向往，也美化了生活空间。</p>
+                                <p>灶台画与日常生活紧密结合，体现了少数民族独特的审美情趣和文化信仰。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-thresher"></use>
+                            </svg>
+                            <div class="field-note-num">玖</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">打谷机演变</h3>
+                            <div class="field-note-region">DONGBEI · 东北</div>
+                            <p class="field-note-text">从脚踏脱粒机到电动联合收割机，百年稻作工具演变史，是一部浓缩的中国乡村工业化图鉴。</p>
+                            <div class="field-note-foot">
+                                <span>工业遗产</span><span>✦ 数字档案</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">打谷机演变</h3>
+                            <div class="field-note-region">DONGBEI · 东北</div>
+                            <div class="field-note-detail">
+                                <p>打谷机的演变见证了中国农业机械化的进程。从传统的连枷脱粒，到脚踏式脱粒机，再到电动脱粒机、联合收割机。</p>
+                                <p>东北地区作为重要的商品粮基地，其农业机械的发展尤为典型，反映了中国乡村从传统农业向现代农业的转变。</p>
+                                <p>这些农机具不仅是生产工具，更是时代变迁的见证者。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-ricefield"></use>
+                            </svg>
+                            <div class="field-note-num">拾</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">稻田艺术画</h3>
+                            <div class="field-note-region">GUANGXI · 龙脊</div>
+                            <p class="field-note-text">龙脊梯田上的"大地艺术"，紫稻、黄稻、绿稻种植出巨型图腾，是千年农耕智慧的当代演绎。</p>
+                            <div class="field-note-foot">
+                                <span>全球重要农业遗产</span><span>✦ 旅游活化</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">稻田艺术画</h3>
+                            <div class="field-note-region">GUANGXI · 龙脊</div>
+                            <div class="field-note-detail">
+                                <p>广西龙脊梯田是全球重要农业文化遗产，壮、瑶民族在这里创造了震撼人心的"大地艺术"。</p>
+                                <p>农人利用不同颜色的稻种（紫稻、黄稻、绿稻）在梯田上"绘制"巨型图案，从高空俯瞰，美不胜收。</p>
+                                <p>这既是传统农耕的延续，也是当代乡村旅游创新发展的典范。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-granary"></use>
+                            </svg>
+                            <div class="field-note-num">拾壹</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">福建土楼谷仓</h3>
+                            <div class="field-note-region">FUJIAN · 永定</div>
+                            <p class="field-note-text">客家土楼中央的"五凤楼"式谷仓，防火防鼠防潮，一座土楼就是一个完整的乡土社会。</p>
+                            <div class="field-note-foot">
+                                <span>世界文化遗产</span><span>✦ 建筑活化</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">福建土楼谷仓</h3>
+                            <div class="field-note-region">FUJIAN · 永定</div>
+                            <div class="field-note-detail">
+                                <p>福建土楼是世界文化遗产，其中的"五凤楼"式建筑融合了居住与仓储功能。</p>
+                                <p>土楼中央的谷仓设计精巧，具备防火、防鼠、防潮功能，体现了客家人的建筑智慧。</p>
+                                <p>一座土楼就是一个自给自足的小社会，储藏的粮食不仅保障生存，更承载着家族的凝聚力。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-flip-card">
+                <div class="field-flip-inner">
+                    <div class="field-note-card field-front">
+                        <div class="field-note-img">
+                            <svg viewBox="0 0 100 100">
+                                <use href="#art-four-arts"></use>
+                            </svg>
+                            <div class="field-note-num">拾贰</div>
+                        </div>
+                        <div class="field-note-body">
+                            <h3 class="field-note-title">徽州耕读传家</h3>
+                            <div class="field-note-region">ANHUI · 徽州</div>
+                            <p class="field-note-text">"几百年人家无非积善，第一等好事只是读书"，徽州古祠堂里悬挂的楹联，藏着乡土中国最深沉的家训。</p>
+                            <div class="field-note-foot">
+                                <span>非遗批次：2008</span><span>✦ 文化复兴</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-back-inner-wrap">
+                        <div class="field-note-back-inner">
+                            <h3 class="field-note-title">徽州耕读传家</h3>
+                            <div class="field-note-region">ANHUI · 徽州</div>
+                            <div class="field-note-detail">
+                                <p>"耕读传家"是徽州文化的核心价值观，"几百年人家无非积善，第一等好事只是读书"是典型的徽州家训。</p>
+                                <p>徽州商人致富后，往往回乡建祠堂、修书院，鼓励子孙读书入仕，形成了独特的文化传统。</p>
+                                <p>这种"亦耕亦读"的生活理想，塑造了徽州独特的人文风貌和建筑艺术。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <div class="page-footer-emblem">
+            <span>薪脉</span><span class="sep">·</span><span>乡野手记</span><span class="sep">·</span><span>一粟承乡野</span>
+        </div>
+        <div class="page-footer-copy">
+            © 2026 NCDA · 乡野手记页 · <a href="index.html">回到卷轴首页</a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const toggle = document.getElementById('navToggle');
+        const list = document.querySelector('.nav-list');
+        if (toggle && list) {
+            toggle.addEventListener('click', () => list.classList.toggle('open'));
+        }
+
+        // 地图图钉点击
+        document.querySelectorAll('.field-map-pin').forEach(pin => {
+            pin.addEventListener('click', (e) => {
+                const name = pin.dataset.name;
+                const region = pin.dataset.region;
+                showPinToast('📍 ' + name + ' · ' + region);
+                e.stopPropagation();
+            });
+        });
+
+        // 手记卡片点击翻转
+        document.querySelectorAll('.field-flip-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                card.classList.toggle('flipped');
+                const title = card.querySelector('.field-note-title')?.textContent || '手记';
+                showPinToast('✦ ' + title);
+            });
+        });
+
+        function showPinToast(text) {
+            const t = document.createElement('div');
+            t.textContent = text;
+            t.style.cssText = `
+                position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+                background: #1a1a1a; color: #FFD54F; padding: 12px 28px;
+                border: 3px solid #FFD54F; border-radius: 30px;
+                font-family: 'STKaiti', serif; font-weight: 900; letter-spacing: 2px;
+                z-index: 9999; box-shadow: 4px 4px 0 #FFD54F;
+            `;
+            document.body.appendChild(t);
+            t.animate([
+                { opacity: 0, transform: 'translate(-50%, -20px)' },
+                { opacity: 1, transform: 'translate(-50%, 0)' },
+                { opacity: 0, transform: 'translate(-50%, -20px)' }
+            ], { duration: 1800, easing: 'ease-out' });
+            setTimeout(() => t.remove(), 1900);
+        }
+    </script>
+</body>
+
+</html>

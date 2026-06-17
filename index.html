@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" style="display: none;">
+        <!-- 阶段1: 干谷种子 -->
+        <symbol id="seed-dry" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="40" rx="25" ry="15" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="20" y1="35" x2="60" y2="35" stroke="#6B5344" stroke-width="2" />
+            <line x1="22" y1="42" x2="58" y2="42" stroke="#6B5344" stroke-width="2" />
+            <line x1="25" y1="48" x2="55" y2="48" stroke="#6B5344" stroke-width="2" />
+        </symbol>
+        <!-- 阶段2: 发芽种子 -->
+        <symbol id="seed-sprouting" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="55" rx="20" ry="12" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M40 43 Q40 30 35 25" stroke="#4CAF50" stroke-width="4" fill="none" stroke-linecap="round" />
+            <ellipse cx="32" cy="22" rx="8" ry="5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="2" />
+            <path d="M40 38 Q45 32 50 28" stroke="#4CAF50" stroke-width="3" fill="none" stroke-linecap="round" />
+            <ellipse cx="52" cy="25" rx="6" ry="4" fill="#81C784" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <!-- 阶段3: 青嫩稻苗 -->
+        <symbol id="seedling" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="65" rx="18" ry="10" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M40 55 Q40 35 30 20" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M40 50 Q40 35 50 25" stroke="#66BB6A" stroke-width="4" fill="none" stroke-linecap="round" />
+            <ellipse cx="25" cy="15" rx="12" ry="8" fill="#81C784" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="52" cy="20" rx="10" ry="6" fill="#A5D6A7" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="40" cy="10" rx="8" ry="5" fill="#C8E6C9" stroke="#1a1a1a" stroke-width="2" />
+        </symbol>
+        <!-- 阶段4: 抽穗稻株 -->
+        <symbol id="growing-plant" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="72" rx="16" ry="8" fill="#8B7355" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M40 64 Q40 30 25 10" stroke="#388E3C" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M40 60 Q40 35 55 15" stroke="#4CAF50" stroke-width="4" fill="none" stroke-linecap="round" />
+            <ellipse cx="20" cy="8" rx="10" ry="6" fill="#66BB6A" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="55" cy="12" rx="8" ry="5" fill="#81C784" stroke="#1a1a1a" stroke-width="2" />
+            <!-- 稻穗 -->
+            <ellipse cx="18" cy="18" rx="5" ry="3" fill="#C5E1A5" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="25" cy="12" rx="5" ry="3" fill="#C5E1A5" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="58" cy="20" rx="5" ry="3" fill="#C5E1A5" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="52" cy="15" rx="5" ry="3" fill="#DCEDC8" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+        <!-- 阶段5: 成熟金穗 -->
+        <symbol id="mature-golden" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="75" rx="14" ry="6" fill="#6D4C41" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M40 69 Q40 25 20 5" stroke="#F9A825" stroke-width="6" fill="none" stroke-linecap="round" />
+            <path d="M40 65 Q40 30 60 10" stroke="#FBC02D" stroke-width="5" fill="none" stroke-linecap="round" />
+            <!-- 金色稻穗 -->
+            <ellipse cx="15" cy="5" rx="6" ry="4" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="22" cy="2" rx="5" ry="3" fill="#FFCA28" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="62" cy="12" rx="6" ry="4" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2" />
+            <ellipse cx="55" cy="8" rx="5" ry="3" fill="#FFCA28" stroke="#1a1a1a" stroke-width="1.5" />
+            <ellipse cx="40" cy="3" rx="7" ry="4" fill="#FFE082" stroke="#1a1a1a" stroke-width="2" />
+            <!-- 稻谷粒子 -->
+            <circle cx="10" cy="10" r="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="28" cy="6" r="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="65" cy="18" r="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1" />
+            <circle cx="50" cy="5" r="2" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1" />
+        </symbol>
+    </svg>
+
+    <!-- 顶部固定导航 -->
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-item active">
+                    <span class="nav-item-num">00</span>卷轴首页
+                </a></li>
+            <li><a href="codex.html" class="nav-item">
+                    <span class="nav-item-num">01</span>谷种图鉴
+                </a></li>
+            <li><a href="field-notes.html" class="nav-item">
+                    <span class="nav-item-num">02</span>乡野手记
+                </a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <!-- 谷种动态生长进度轴 -->
+    <div class="progress-container">
+        <div class="progress-track">
+            <div class="progress-line"></div>
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="stage-marks">
+                <div class="stage-mark active" data-stage="0" data-target="chapter1">
+                    <div class="stage-dot"></div>
+                    <span class="stage-label">序章</span>
+                </div>
+                <div class="stage-mark" data-stage="1" data-target="chapter2">
+                    <div class="stage-dot"></div>
+                    <span class="stage-label">萌芽</span>
+                </div>
+                <div class="stage-mark" data-stage="2" data-target="chapter3">
+                    <div class="stage-dot"></div>
+                    <span class="stage-label">耕新</span>
+                </div>
+                <div class="stage-mark" data-stage="3" data-target="chapter4">
+                    <div class="stage-dot"></div>
+                    <span class="stage-label">育穗</span>
+                </div>
+                <div class="stage-mark" data-stage="4" data-target="chapter5">
+                    <div class="stage-dot"></div>
+                    <span class="stage-label">金穗</span>
+                </div>
+            </div>
+        </div>
+        <div class="seed-progress" id="seedProgress">
+            <div class="seed-icon" id="seedIcon"></div>
+            <div class="seed-tooltip" id="seedTooltip">干谷种子</div>
+        </div>
+        <div class="progress-percent" id="progressPercent">0%</div>
+    </div>
+
+    <!-- 模块1：序章・古种沉田 -->
+    <section class="chapter prologue" id="chapter1">
+        <div class="hero-panel">
+            <!-- 三层视差背景 -->
+            <div class="rice-far"></div>
+            <div class="rice-mid"></div>
+            <div class="rice-near"></div>
+            <div class="rice-field-background"></div>
+            <div class="rice-field-distant"></div>
+            <!-- 中心干谷种 -->
+            <div class="seed-illustration" id="seed1">
+                <div class="dry-seed">
+                    <svg viewBox="0 0 80 80">
+                        <use href="#seed-dry"></use>
+                    </svg>
+                </div>
+                <div class="seed-shadow"></div>
+            </div>
+            <!-- 主标题区 -->
+            <div class="chapter-title">
+                <div class="chapter-tag">序章 · PROLOGUE</div>
+                <h1>薪脉・一粟承乡野</h1>
+                <p class="subtitle">一粒谷种，丈量千年乡土振兴之路</p>
+            </div>
+            <!-- 章节导语气泡 -->
+            <div class="story-lead">
+                <div class="lead-bubble">
+                    <p>深埋泥土的稻谷，是农耕文明最初的火种，跨越千年静静等候新生的耕耘者。</p>
+                </div>
+            </div>
+            <!-- 滚动引导 -->
+            <div class="scroll-hint">
+                <span>向下探索</span>
+                <div class="hint-arrow"></div>
+                <div class="hint-sound">唰！</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 章节切换器 1→2 -->
+    <div class="chapter-divider">
+        <div class="divider-frame">
+            <div class="divider-num">壹</div>
+            <div class="divider-emblem"><svg viewBox="0 0 80 80">
+                    <use href="#seed-sprouting"></use>
+                </svg></div>
+            <div class="divider-name">第一章 · 文脉萌芽</div>
+            <div class="divider-verse">一粒破土，承千年手艺之雨露</div>
+        </div>
+    </div>
+
+    <!-- 模块2：第一章・文脉萌芽 -->
+    <section class="chapter heritage" id="chapter2">
+        <div class="comic-panel-container">
+            <!-- 章节头标 -->
+            <div class="chapter-head">
+                <div class="head-tag">壹 · CHAPTER 01</div>
+                <h2 class="head-title">第一章 ・ 文脉萌芽</h2>
+                <p class="head-sub">种子破土 · 非遗滋养</p>
+            </div>
+            <!-- 故事导语框 -->
+            <div class="story-lead-box">
+                <div class="lead-deco left"></div>
+                <p>千百年来，稻谷是乡土生存根基，劳动人民依托农耕生活创造无数民间非遗。剪纸绘丰年、竹编储五谷、民俗敬耕耘，古老手艺如同雨露，让深埋的谷种破土萌芽，乡土文明得以代代留存。</p>
+                <div class="lead-deco right"></div>
+            </div>
+            <div class="dialogue-tabs">
+                <button class="tab-btn active" data-tab="paper-cutting">农耕剪纸</button>
+                <button class="tab-btn" data-tab="bamboo-weaving">谷器竹编</button>
+                <button class="tab-btn" data-tab="harvest-customs">秋收民俗</button>
+            </div>
+            <div class="panel-content">
+                <div class="tab-content active" id="paper-cutting">
+                    <div class="content-grid">
+                        <div class="text-panel">
+                            <h3>农耕剪纸</h3>
+                            <p>以稻谷、丰收为核心纹样，青年设计师活化传统纹样，剪出一幅幅"稻穗金黄、耕牛归田"的乡野图景，并衍生出笔记本、布包、贴纸等文创产品，让剪纸艺术从节令走入日常。</p>
+                            <div class="tag-row">
+                                <span class="info-tag">纹样活化</span>
+                                <span class="info-tag">文创衍生</span>
+                                <span class="info-tag">非遗青年</span>
+                            </div>
+                        </div>
+                        <div class="image-panel">
+                            <img class="art-svg" src="images/农耕剪纸.jpg" alt="农耕剪纸">
+                            <div class="hover-sound">唰！</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="bamboo-weaving">
+                    <div class="content-grid">
+                        <div class="text-panel">
+                            <h3>谷器竹编</h3>
+                            <p>箩筐、谷筛、簸箕……一双双粗糙而灵巧的手，编织出盛放五谷的乡野容器。匠人改良设计，融入现代家居美学，让竹编从农具变成艺术摆件，带动乡村手工业增收，让老手艺开出新花。</p>
+                            <div class="tag-row">
+                                <span class="info-tag">匠心手作</span>
+                                <span class="info-tag">器物改良</span>
+                                <span class="info-tag">手工业增收</span>
+                            </div>
+                        </div>
+                        <div class="image-panel">
+                            <img class="art-svg" src="images/谷器竹编.jpg" alt="谷器竹编">
+                            <div class="hover-sound">嗒！</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="harvest-customs">
+                    <div class="content-grid">
+                        <div class="text-panel">
+                            <h3>秋收民俗</h3>
+                            <p>晒谷场上金黄一片，丰收节里鼓声阵阵。晒谷、祭田、庆丰年——这些代代相传的秋收民俗，承载着顺应自然、和谐共生的传统智慧，更凝聚着一方水土对土地的敬畏与感恩。</p>
+                            <div class="tag-row">
+                                <span class="info-tag">节庆传承</span>
+                                <span class="info-tag">自然敬畏</span>
+                                <span class="info-tag">和谐共生</span>
+                            </div>
+                        </div>
+                        <div class="image-panel">
+                            <img class="art-svg" src="images/秋收民俗.jpg" alt="秋收民俗">
+                            <div class="hover-sound">咚！</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="seed-animation" id="seed2">
+            <div class="sprouting-seed">
+                <svg viewBox="0 0 80 80">
+                    <use href="#seed-sprouting"></use>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 章节切换器 2→3 -->
+    <div class="chapter-divider">
+        <div class="divider-frame">
+            <div class="divider-num">贰</div>
+            <div class="divider-emblem"><svg viewBox="0 0 80 80">
+                    <use href="#seedling"></use>
+                </svg></div>
+            <div class="divider-name">第二章 · 青年耕新</div>
+            <div class="divider-verse">嫩芽成苗 · 青年以青春培育乡土新生</div>
+        </div>
+    </div>
+
+    <!-- 模块3：第二章・青年耕新 -->
+    <section class="chapter youth" id="chapter3">
+        <div class="youth-wrap">
+            <!-- 章节头标 -->
+            <div class="chapter-head">
+                <div class="head-tag">贰 · CHAPTER 02</div>
+                <h2 class="head-title">第二章 ・ 青年耕新</h2>
+                <p class="head-sub">嫩苗初长 · 人才与产业振兴</p>
+            </div>
+            <!-- 故事导语框 -->
+            <div class="story-lead-box">
+                <div class="lead-deco left"></div>
+                <p>沉睡千年的乡土文脉，在新时代迎来青年耕耘者。年轻人返乡扎根田野，改良谷种、普及农技、深耕美育，如同阳光雨露滋养幼苗，为乡村产业、文化注入全新活力。</p>
+                <div class="lead-deco right"></div>
+            </div>
+            <div class="character-grid">
+                <div class="character-card comic-card" style="transform: rotate(-3deg);">
+                    <div class="character-tag">NO.01</div>
+                    <div class="character-image">
+                        <img src="images/张建芳.jpg" alt="张建芳">
+                    </div>
+                    <h3>张建芳</h3>
+                    <p class="character-role">育种创业青年 · 90后海归硕士</p>
+                    <p>回到天津宁河区推广小站稻，引进6个新品种、试验300余个新品系，探索"企业+合作社+基地+农户"模式，订单种植5万亩，带动农户累计增收5000余万元。</p>
+                    <div class="character-quote">"让天津小站稻'潮'起来"</div>
+                    <div class="mini-seed">
+                        <svg viewBox="0 0 80 80">
+                            <use href="#seedling"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="character-card comic-card" style="transform: rotate(2deg);">
+                    <div class="character-tag">NO.02</div>
+                    <div class="character-image">
+                        <img src="images/许海云.jpg" alt="许海云">
+                    </div>
+                    <h3>许海云</h3>
+                    <p class="character-role">基层农技推广员 · 汕尾市农技中心主任</p>
+                    <p>扎根田间37年，带领科技特派员开展粮食科技推广服务7043人次，解决技术需求1113个，举办培训示范观摩32场，培训农民近2000人次。</p>
+                    <div class="character-quote">"让科技植根每一个村庄"</div>
+                    <div class="mini-seed">
+                        <svg viewBox="0 0 80 80">
+                            <use href="#growing-plant"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="character-card comic-card" style="transform: rotate(-1.5deg);">
+                    <div class="character-tag">NO.03</div>
+                    <div class="character-image">
+                        <img src="images/罗圆圆.jpg" alt="罗圆圆">
+                    </div>
+                    <h3>罗圆圆</h3>
+                    <p class="character-role">乡村美育支教老师 · 延安大学鲁艺毕业</p>
+                    <p>扎根湖南新邵乡村美术教育5年，带孩子观察老槐树、田埂蒲公英，把鸡鸭牛羊变成绘画主题，让美育种子在乡野间生根发芽。</p>
+                    <div class="character-quote">"美不在远方，就在脚下的土地里"</div>
+                    <div class="mini-seed">
+                        <svg viewBox="0 0 80 80">
+                            <use href="#seed-sprouting"></use>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <!-- 数据可视化：青年助力乡村振兴成果 -->
+            <div class="data-section-title">
+                <div class="data-section-line"></div>
+                <span>青年助力 乡村振兴</span>
+                <div class="data-section-line"></div>
+            </div>
+            <div class="data-visualization">
+                <div class="data-card comic-card" style="--accent: #e63946;">
+                    <div class="data-corner">DATA·01</div>
+                    <div class="data-icon-wrap">
+                        <div class="data-icon">👥</div>
+                    </div>
+                    <div class="data-number" data-target="1430" data-suffix="万人" data-prefix="累计超">0</div>
+                    <div class="data-divider"></div>
+                    <p class="data-label">全国返乡创业人员</p>
+                </div>
+                <div class="data-card comic-card" style="--accent: #f4a261;">
+                    <div class="data-corner">DATA·02</div>
+                    <div class="data-icon-wrap">
+                        <div class="data-icon">🧑‍🌾</div>
+                    </div>
+                    <div class="data-number" data-target="48" data-suffix="%" data-prefix="">0</div>
+                    <div class="data-divider"></div>
+                    <p class="data-label">返乡青年 35 岁以下占比</p>
+                </div>
+                <div class="data-card comic-card" style="--accent: #2a9d8f;">
+                    <div class="data-corner">DATA·03</div>
+                    <div class="data-icon-wrap">
+                        <div class="data-icon">🏛️</div>
+                    </div>
+                    <div class="data-number" data-target="1.29" data-suffix="万余家" data-prefix="">0</div>
+                    <div class="data-divider"></div>
+                    <p class="data-label">全国非遗工坊数量</p>
+                </div>
+                <div class="data-card comic-card" style="--accent: #6a4c93;">
+                    <div class="data-corner">DATA·04</div>
+                    <div class="data-icon-wrap">
+                        <div class="data-icon">💼</div>
+                    </div>
+                    <div class="data-number" data-target="120" data-suffix="万余人" data-prefix="">0</div>
+                    <div class="data-divider"></div>
+                    <p class="data-label">非遗工坊带动就业</p>
+                </div>
+            </div>
+            <!-- 统计图表区域 -->
+            <div class="charts-row">
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <span>青年入乡者类型分布</span>
+                    </div>
+                    <div class="chart-container comic-card">
+                        <img src="images/青年入乡者类型.png" alt="青年入乡者类型分布图">
+                    </div>
+                </div>
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <span>2021-2025年全国农村居民人均可支配收入</span>
+                    </div>
+                    <div class="chart-container comic-card">
+                        <img src="images/2021-2025年全国农村居民人均可支配收入.png" alt="2021-2025年全国农村居民人均可支配收入">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 章节切换器 3→4 -->
+    <div class="chapter-divider">
+        <div class="divider-frame">
+            <div class="divider-num">叁</div>
+            <div class="divider-emblem"><svg viewBox="0 0 80 80">
+                    <use href="#growing-plant"></use>
+                </svg></div>
+            <div class="divider-name">第三章 · 四时育穗</div>
+            <div class="divider-verse">稻苗抽穗 · 四季轮回滋养稻谷成长</div>
+        </div>
+    </div>
+
+    <!-- 模块4：第三章・四时育穗 -->
+    <section class="chapter seasons" id="chapter4">
+        <div class="season-display">
+            <div class="season-bg-layer is-active" id="seasonBackgroundA"></div>
+            <div class="season-bg-layer" id="seasonBackgroundB"></div>
+            <div class="season-overlay" id="seasonOverlay"></div>
+            <div class="season-title" id="seasonTitle">
+                <div class="season-tag">第壹卷 · SPRING</div>
+                <h2>春 播</h2>
+                <p>水田播种 · 青苗初长</p>
+            </div>
+            <div class="season-numeral" id="seasonNumeral">壹</div>
+        </div>
+        <div class="season-intro">
+            <p>春播、夏耘、秋收、冬藏，四季流转是稻谷完整的生长周期，也是乡村生态可持续发展的真实写照。绿水青山滋养良田沃土，万物共生、循环发展，让稻株抽穗、硕果可期。</p>
+        </div>
+        <div class="season-controls-wrapper">
+            <div class="season-controls">
+                <button class="season-btn comic-card active" data-season="spring">
+                    <span class="season-icon">🌱</span>
+                    <span class="season-text">春</span>
+                    <span class="season-sub">春播</span>
+                </button>
+                <button class="season-btn comic-card" data-season="summer">
+                    <span class="season-icon">☀️</span>
+                    <span class="season-text">夏</span>
+                    <span class="season-sub">夏耘</span>
+                </button>
+                <button class="season-btn comic-card" data-season="autumn">
+                    <span class="season-icon">🌾</span>
+                    <span class="season-text">秋</span>
+                    <span class="season-sub">秋收</span>
+                </button>
+                <button class="season-btn comic-card" data-season="winter">
+                    <span class="season-icon">❄️</span>
+                    <span class="season-text">冬</span>
+                    <span class="season-sub">冬藏</span>
+                </button>
+            </div>
+            <!-- 统计图表区域 -->
+            <div class="chart-wrapper">
+                <div class="chart-decoration chart-deco-left">
+                    <div class="deco-line"></div>
+                    <div class="deco-dot"></div>
+                </div>
+                <div class="chart-decoration chart-deco-right">
+                    <div class="deco-dot"></div>
+                    <div class="deco-line"></div>
+                </div>
+                <div class="chart-section">
+                    <div class="chart-title">
+                        <span>2021-2025年全国粮食总产量</span>
+                    </div>
+                    <div class="chart-container comic-card">
+                        <img src="images/2021-2025年全国粮食总产量.png" alt="2021-2025年全国粮食总产量">
+                    </div>
+                </div>
+    </section>
+
+    <!-- 章节切换器 4→5 -->
+    <div class="chapter-divider">
+        <div class="divider-frame">
+            <div class="divider-num">终</div>
+            <div class="divider-emblem"><svg viewBox="0 0 80 80">
+                    <use href="#mature-golden"></use>
+                </svg></div>
+            <div class="divider-name">终章 · 金穗永续</div>
+            <div class="divider-verse">金穗饱满 · 散落乡野永续文脉</div>
+        </div>
+    </div>
+
+    <!-- 模块5：终章・金穗永续 -->
+    <section class="chapter finale" id="chapter5">
+        <!-- 背景装饰：稻穗飘落 -->
+        <div class="falling-seeds" id="fallingSeeds"></div>
+
+        <!-- 章节头标 -->
+        <div class="chapter-head">
+            <div class="head-tag">终章 · FINALE</div>
+            <h2 class="head-title">终章 ・ 金穗永续</h2>
+            <p class="head-sub">金穗饱满 · 文脉永续传承</p>
+        </div>
+        <!-- 故事导语框 -->
+        <div class="story-lead-box">
+            <div class="lead-deco left"></div>
+            <p>一粒谷种走完完整生长旅程，成熟的稻谷将散落四方，化作来年新的希望。从千年古种到青年耕耘，从非遗守护到四季滋养，乡土文脉不会止步，一代代青年将接续耕耘，让乡野薪火永久延续。</p>
+            <div class="lead-deco right"></div>
+        </div>
+
+        <!-- 章节大标题 -->
+        <div class="finale-header">
+            <h2 class="finale-title">终章・金穗永续</h2>
+            <p class="finale-subtitle">每一粒稻种都是一脉薪火，每一次回响都是生生不息</p>
+        </div>
+
+        <!-- 巨型金穗 SVG -->
+        <div class="golden-harvest" id="seed5">
+            <div class="golden-rays"></div>
+            <div class="mature-golden-ear">
+                <svg viewBox="0 0 120 120" style="width: 80%; height: 80%;">
+                    <use href="#mature-golden"></use>
+                </svg>
+            </div>
+            <div class="golden-glow"></div>
+        </div>
+
+        <!-- 寄语墙 -->
+        <div class="message-wall" id="messageWall">
+            <div class="message-card comic-card" style="--rot: -3deg; --i: 0;">
+                <div class="tape tape-tl"></div>
+                <p class="message-text">"传承不是守旧，而是让古老文化在新时代绽放光彩"</p>
+                <span class="author">— 文化传承人</span>
+            </div>
+            <div class="message-card comic-card" style="--rot: 2deg; --i: 1;">
+                <div class="tape tape-tr"></div>
+                <p class="message-text">"每一粒种子都承载着千年的智慧与希望"</p>
+                <span class="author">— 农业专家</span>
+            </div>
+            <div class="message-card comic-card" style="--rot: -1.5deg; --i: 2;">
+                <div class="tape tape-bl"></div>
+                <p class="message-text">"青年返乡，为乡村振兴注入新活力"</p>
+                <span class="author">— 返乡青年</span>
+            </div>
+            <div class="message-card comic-card" style="--rot: 2.5deg; --i: 3;">
+                <div class="tape tape-tl"></div>
+                <p class="message-text">"科技与传统结合，让农耕文明焕发新生"</p>
+                <span class="author">— 技术创新者</span>
+            </div>
+            <div class="message-card comic-card" style="--rot: -2deg; --i: 4;">
+                <div class="tape tape-tr"></div>
+                <p class="message-text">"乡野是根，稻香是魂，归来即是最好的传承"</p>
+                <span class="author">— 乡村教师</span>
+            </div>
+            <div class="message-card comic-card" style="--rot: 1.5deg; --i: 5;">
+                <div class="tape tape-bl"></div>
+                <p class="message-text">"听稻浪，闻稻香，守一方水土，育一脉薪火"</p>
+                <span class="author">— 田间守望者</span>
+            </div>
+        </div>
+
+        <!-- 寄语发布 -->
+        <div class="message-submit comic-card" id="messageSubmit">
+            <h3>留下你的回响</h3>
+            <p class="submit-hint">为这片土地写下一句寄语</p>
+            <div class="submit-form">
+                <input type="text" id="messageInput" placeholder="写下你与稻田的故事..." maxlength="60">
+                <input type="text" id="authorInput" placeholder="署名" maxlength="10">
+                <button class="submit-btn" id="submitBtn">投递寄语</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚巨型条幅 -->
+    <footer class="mega-footer">
+        <div class="footer-belt">
+            <div class="belt-track">
+                <div class="belt-text">
+                    <span>薪脉・一粟承乡野</span>
+                    <span>★</span>
+                    <span>文脉永续</span>
+                    <span>★</span>
+                    <span>乡野新生</span>
+                    <span>★</span>
+                    <span>青年力行</span>
+                    <span>★</span>
+                    <span>薪脉・一粟承乡野</span>
+                    <span>★</span>
+                    <span>文脉永续</span>
+                    <span>★</span>
+                    <span>乡野新生</span>
+                    <span>★</span>
+                    <span>青年力行</span>
+                    <span>★</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-emblem">
+                <svg viewBox="0 0 80 80">
+                    <use href="#mature-golden"></use>
+                </svg>
+            </div>
+            <h2>薪脉・一粟承乡野</h2>
+            <p class="footer-slogan">文脉永续 ・ 乡野新生 ・ 青年力行</p>
+            <div class="footer-divider"></div>
+            <p class="footer-sub">传承农耕文明 ・ 培育文化新芽</p>
+            <div class="footer-meta">
+                <span>© 薪脉计划</span>
+                <span>·</span>
+                <span>一粟承乡野</span>
+                <span>·</span>
+                <span>古种沉田 · 新生绽放</span>
+            </div>
+            <button class="back-top" id="backTop">↺ 回到序章</button>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
