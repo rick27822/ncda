@@ -124,8 +124,6 @@ function updateScrollMetrics() {
     for (let i = 0; i < chapters.length; i++) {
         if (chapters[i].top <= refY) {
             activeIdx = i;
-        } else {
-            break;
         }
     }
     currentChapter = activeIdx;

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徽州耕读传家 · 乡野手记 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        /* 页面过渡动画 */
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes borderGlow {
+            0%, 100% { box-shadow: 6px 6px 0 #1a1a1a; }
+            50% { box-shadow: 6px 6px 0 #1a1a1a, 0 0 20px rgba(139, 69, 19, 0.3); }
+        }
+        body { overflow-x: hidden; }
+        .detail-hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+            border-bottom: 4px solid #1a1a1a;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideIn 0.8s ease-out;
+        }
+        .detail-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle, rgba(26, 26, 26, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+        .detail-icon {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 30px;
+            animation: scaleIn 0.6s ease-out 0.2s both;
+            position: relative;
+        }
+        .detail-icon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(4px 4px 0 #1a1a1a);
+        }
+        .detail-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-align: center;
+            animation: fadeSlideIn 0.8s ease-out 0.3s both;
+        }
+        .detail-region {
+            font-size: 1.4rem;
+            color: #8D6E63;
+            margin-bottom: 25px;
+            font-weight: 700;
+            animation: fadeSlideIn 0.8s ease-out 0.4s both;
+        }
+        .detail-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeSlideIn 0.8s ease-out 0.5s both;
+        }
+        .detail-meta span {
+            background: #1a1a1a;
+            color: #FFD54F;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .detail-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        .detail-content {
+            background: #fff;
+            border: 3px solid #1a1a1a;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 #1a1a1a;
+            padding: 50px;
+            margin-bottom: 50px;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+        .detail-content h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1a1a1a;
+            position: relative;
+        }
+        .detail-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: #8D6E63;
+        }
+        .detail-content p {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .detail-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .gallery-item {
+            background: #FFF8E1;
+            border: 3px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 5px 5px 0 #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 #1a1a1a;
+        }
+        .gallery-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #8D6E63;
+        }
+        .gallery-item p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+        .back-link {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #FFD54F;
+            padding: 18px 50px;
+            border-radius: 35px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border: 3px solid #1a1a1a;
+            box-shadow: 5px 5px 0 #8D6E63;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .back-link:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 #8D6E63;
+            background: #333;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+            border: 3px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 5px 5px 0 #1a1a1a;
+        }
+        .highlight-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8D6E63;
+        }
+        .couplet-box {
+            background: #FFF;
+            border: 3px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 6px 6px 0 #1a1a1a;
+        }
+        .couplet-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            line-height: 2;
+            color: #8D6E63;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 2px dashed #FFE0B2;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li::before {
+            content: '✦ ';
+            color: #8D6E63;
+            font-weight: 900;
+        }
+        @media (max-width: 768px) {
+            .detail-title { font-size: 2.5rem; }
+            .detail-content { padding: 30px; }
+            .detail-gallery { grid-template-columns: 1fr; }
+            .couplet-text { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="art-four-arts" viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" fill="#FFF8E1" stroke="#1a1a1a" stroke-width="3" />
+            <line x1="50" y1="10" x2="50" y2="90" stroke="#1a1a1a" stroke-width="1.5" />
+            <line x1="10" y1="50" x2="90" y2="50" stroke="#1a1a1a" stroke-width="1.5" />
+            <text x="30" y="35" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">渔</text>
+            <text x="70" y="35" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">樵</text>
+            <text x="30" y="75" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">耕</text>
+            <text x="70" y="75" font-size="14" font-weight="900" fill="#1a1a1a" text-anchor="middle">读</text>
+        </symbol>
+    </svg>
+
+    <!-- 顶部固定导航 -->
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="../index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="../../index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li>
+            <li><a href="../../Codex/index.html" class="nav-item"><span class="nav-item-num">01</span>谷种图鉴</a></li>
+            <li><a href="../index.html" class="nav-item active"><span class="nav-item-num">02</span>乡野手记</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="detail-hero">
+        <div class="detail-icon">
+            <svg viewBox="0 0 100 100">
+                <use href="#art-four-arts"></use>
+            </svg>
+        </div>
+        <h1 class="detail-title">徽州耕读传家</h1>
+        <div class="detail-region">ANHUI · 徽州</div>
+        <div class="detail-meta">
+            <span>非遗批次：2008</span>
+            <span>文化复兴</span>
+            <span>儒家传统</span>
+        </div>
+    </section>
+
+    <!-- 详情内容 -->
+    <section class="detail-section">
+        <div class="couplet-box">
+            <div class="couplet-text">
+                几百年人家无非积善<br>
+                第一等好事只是读书
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <h2>耕读传家的文化内涵</h2>
+            <p>"耕读传家"是徽州文化的核心价值观，体现了中国传统文化中"亦耕亦读"的理想生活方式。这副悬挂在徽州古祠堂里的楹联，道出了乡土中国最深沉的家训。</p>
+            <p>徽州商人致富后，往往回乡建祠堂、修书院，鼓励子孙读书入仕，形成了独特的文化传统。这种传统不仅塑造了徽州独特的人文风貌，也留下了精美的建筑艺术。</p>
+            <p>在徽州，"耕"代表着物质基础，"读"代表着精神追求。两者相辅相成，构成了徽州人理想的人生境界。这种价值观影响了一代又一代徽州人，成为徽商精神的重要组成部分。</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>渔樵耕读 · 四艺文化</h3>
+            <ul class="feature-list">
+                <li><strong>渔</strong>：代表隐逸淡泊，垂钓江湖的生活态度</li>
+                <li><strong>樵</strong>：象征亲近自然，山野采樵的质朴生活</li>
+                <li><strong>耕</strong>：体现勤劳务实，耕种田地的生产方式</li>
+                <li><strong>读</strong>：追求诗书传家，科举入仕的文化理想</li>
+            </ul>
+        </div>
+
+        <div class="detail-gallery">
+            <div class="gallery-item">
+                <h3>祠堂文化</h3>
+                <p>徽州祠堂是家族精神的象征，祠堂内悬挂的楹联、匾额承载着家族的价值观和期望。"耕读传家"是最常见的主题之一。</p>
+            </div>
+            <div class="gallery-item">
+                <h3>书院教育</h3>
+                <p>徽州商人重视教育，捐资修建书院，聘请名师讲学。竹山书院、紫阳书院等都是徽州教育兴盛的见证。</p>
+            </div>
+            <div class="gallery-item">
+                <h3>建筑艺术</h3>
+                <p>徽派建筑中的木雕、砖雕、石雕常常以"渔樵耕读"为题材，精美的雕刻艺术展现了徽州人对耕读生活的向往。</p>
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <h2>徽商精神与耕读文化</h2>
+            <p>徽州商人的成功，离不开"耕读传家"的文化滋养。他们在外经商致富后，不忘回乡建设，修建祠堂、书院、牌坊，形成了独特的徽州文化景观。</p>
+            <p>这种"亦耕亦读"的生活理想，不仅塑造了徽州独特的人文风貌，也影响了中国传统文化的发展。徽州人将商业成功与文化传承相结合，创造了辉煌的徽州文明。</p>
+            <p>2008年，徽州文化生态保护实验区成立，标志着徽州耕读文化的保护与传承进入新阶段。古老的祠堂、书院继续讲述着"耕读传家"的故事，激励着后人传承这份珍贵的文化遗产。</p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="../index.html" class="back-link">← 返回乡野手记</a>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <div class="page-footer-emblem">
+            <span>薪脉</span><span class="sep">·</span><span>乡野手记</span><span class="sep">·</span><span>一粟承乡野</span>
+        </div>
+        <div class="page-footer-copy">
+            © 2026 NCDA · 徽州耕读传家详情页 · <a href="../../index.html">回到卷轴首页</a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const toggle = document.getElementById('navToggle');
+        const list = document.querySelector('.nav-list');
+        if (toggle && list) {
+            toggle.addEventListener('click', () => list.classList.toggle('open'));
+        }
+    </script>
+</body>
+</html>

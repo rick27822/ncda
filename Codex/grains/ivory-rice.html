@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>象牙米 · 谷种图鉴 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes borderGlow { 0%, 100% { box-shadow: 6px 6px 0 #1a1a1a; } 50% { box-shadow: 6px 6px 0 #1a1a1a, 0 0 20px rgba(158, 158, 158, 0.3); } }
+        body { overflow-x: hidden; }
+        .detail-hero { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #FAFAFA 0%, #EEEEEE 100%); border-bottom: 4px solid #1a1a1a; padding: 60px 20px; position: relative; overflow: hidden; animation: fadeSlideIn 0.8s ease-out; }
+        .detail-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(26, 26, 26, 0.05) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none; }
+        .detail-icon { width: 220px; height: 220px; margin-bottom: 30px; animation: scaleIn 0.6s ease-out 0.2s both; position: relative; }
+        .detail-icon::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 240px; height: 240px; border: 3px dashed rgba(158, 158, 158, 0.3); border-radius: 50%; animation: borderGlow 3s ease-in-out infinite; }
+        .detail-icon svg { width: 100%; height: 100%; filter: drop-shadow(4px 4px 0 #1a1a1a); transition: transform 0.3s ease; }
+        .detail-icon:hover svg { transform: scale(1.05) rotate(3deg); }
+        .detail-title { font-size: 3.5rem; font-weight: 900; margin-bottom: 10px; text-shadow: 3px 3px 0 #1a1a1a; animation: fadeSlideIn 0.8s ease-out 0.3s both; }
+        .detail-latin { font-size: 1.2rem; color: #666; font-style: italic; margin-bottom: 25px; animation: fadeSlideIn 0.8s ease-out 0.4s both; }
+        .detail-meta { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; animation: fadeSlideIn 0.8s ease-out 0.5s both; }
+        .detail-meta span { background: #1a1a1a; color: #ECEFF1; padding: 10px 24px; border-radius: 25px; font-weight: 700; font-size: 0.95rem; border: 2px solid #1a1a1a; box-shadow: 3px 3px 0 #1a1a1a; transition: all 0.2s ease; }
+        .detail-meta span:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #1a1a1a; }
+        .detail-section { max-width: 900px; margin: 0 auto; padding: 80px 20px; }
+        .detail-content { background: #fff; border: 3px solid #1a1a1a; border-radius: 16px; box-shadow: 6px 6px 0 #1a1a1a; padding: 45px; margin-bottom: 40px; animation: fadeSlideIn 0.8s ease-out; transition: all 0.3s ease; }
+        .detail-content:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 #1a1a1a; }
+        .detail-content h2 { font-size: 1.8rem; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #1a1a1a; position: relative; }
+        .detail-content h2::before { content: '◈'; margin-right: 10px; color: #607D8B; }
+        .detail-content p { font-size: 1.1rem; line-height: 2; margin-bottom: 20px; text-align: justify; }
+        .detail-content p:last-child { margin-bottom: 0; }
+        .back-link { display: inline-block; background: #1a1a1a; color: #ECEFF1; padding: 16px 45px; border-radius: 30px; font-weight: 900; font-size: 1rem; text-decoration: none; border: 3px solid #1a1a1a; box-shadow: 4px 4px 0 #ECEFF1; transition: all 0.25s ease; margin-top: 20px; }
+        .back-link:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 #ECEFF1; background: #333; }
+        .back-link:active { transform: translate(0, 0); box-shadow: 2px 2px 0 #ECEFF1; }
+        .detail-section::before { content: ''; display: block; width: 60px; height: 4px; background: #1a1a1a; margin: 0 auto 40px; border-radius: 2px; }
+        @media (max-width: 768px) { .detail-hero { min-height: 50vh; padding: 40px 15px; } .detail-icon { width: 160px; height: 160px; } .detail-title { font-size: 2.5rem; } .detail-content { padding: 30px 25px; } .detail-content h2 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbol-defs" style="display: none;">
+        <symbol id="rice-ivory" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="34" ry="20" fill="#FFFFF0" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M25 50 Q50 42 75 50" stroke="#D4C896" stroke-width="1.5" fill="none" />
+            <path d="M27 56 Q50 64 73 56" stroke="#D4C896" stroke-width="1.5" fill="none" />
+            <line x1="40" y1="35" x2="40" y2="65" stroke="#D4C896" stroke-width="1" />
+            <line x1="60" y1="35" x2="60" y2="65" stroke="#D4C896" stroke-width="1" />
+        </symbol>
+    </svg>
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="../../index.html"><svg viewBox="0 0 40 40" class="nav-logo-svg"><ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" /><path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" /><ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" /></svg><span class="nav-logo-text">薪脉</span></a>
+        <ul class="nav-list"><li><a href="../../index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li><li><a href="../index.html" class="nav-item active"><span class="nav-item-num">01</span>谷种图鉴</a></li><li><a href="../../Notes/index.html" class="nav-item"><span class="nav-item-num">02</span>乡野手记</a></li></ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </nav>
+    <section class="detail-hero">
+        <div class="detail-icon"><svg viewBox="0 0 100 100"><use href="#rice-ivory"></use></svg></div>
+        <h1 class="detail-title">象牙米</h1>
+        <div class="detail-latin">Oryza sativa L. ivory rice</div>
+        <div class="detail-meta"><span>东北</span><span>粳稻</span><span>稀有种</span></div>
+    </section>
+    <section class="detail-section">
+        <div class="detail-content">
+            <h2>品种特性</h2>
+            <p>米粒修长，色泽乳白如玉，透明度高，外观极佳。产自东北黑土地，是稀有的优质稻种。</p>
+            <p>因产量较低而显珍贵，在市场上难得一见，属于"看不见的米中贵族"。</p>
+        </div>
+        <div class="detail-content">
+            <h2>品质特征</h2>
+            <p>口感弹韧有嚼劲，米饭晶莹剔透，冷饭口感依然Q弹。蒸煮后饭粒分明，香气扑鼻。</p>
+            <p>东北黑土地富含腐殖质和矿物质，为象牙米的生长提供了独特的自然条件。</p>
+        </div>
+        <div class="detail-content">
+            <h2>稀有价值</h2>
+            <p>因种植难度大、产量低，象牙米在市场上供不应求，价格也相对较高。</p>
+            <p>正宗的东北象牙米煮出的米饭，是待客和馈赠的珍品。</p>
+        </div>
+        <div style="text-align: center;"><a href="../index.html" class="back-link">← 返回谷种图鉴</a></div>
+    </section>
+    <footer class="page-footer"><div class="page-footer-emblem"><span>薪脉</span><span class="sep">·</span><span>谷种图鉴</span><span class="sep">·</span><span>一粟承乡野</span></div><div class="page-footer-copy">© 2026 NCDA · 谷种详情页 · <a href="../../index.html">回到卷轴首页</a></div></footer>
+    <script>
+        window.addEventListener('scroll', () => { const nav = document.getElementById('topNav'); if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); });
+        const toggle = document.getElementById('navToggle'); const list = document.querySelector('.nav-list');
+        if (toggle && list) { toggle.addEventListener('click', () => list.classList.toggle('open')); }
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.detail-content').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; observer.observe(el); });
+    </script>
+</body>
+</html>

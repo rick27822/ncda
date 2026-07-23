@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海水稻 · 谷种图鉴 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes borderGlow {
+
+            0%,
+            100% {
+                box-shadow: 6px 6px 0 #1a1a1a;
+            }
+
+            50% {
+                box-shadow: 6px 6px 0 #1a1a1a, 0 0 20px rgba(66, 165, 245, 0.3);
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .detail-hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-bottom: 4px solid #1a1a1a;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideIn 0.8s ease-out;
+        }
+
+        .detail-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, rgba(26, 26, 26, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .detail-icon {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 30px;
+            animation: scaleIn 0.6s ease-out 0.2s both;
+            position: relative;
+        }
+
+        .detail-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 240px;
+            height: 240px;
+            border: 3px dashed rgba(66, 165, 245, 0.3);
+            border-radius: 50%;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        .detail-icon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(4px 4px 0 #1a1a1a);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-icon:hover svg {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .detail-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 #1a1a1a;
+            animation: fadeSlideIn 0.8s ease-out 0.3s both;
+        }
+
+        .detail-latin {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 25px;
+            animation: fadeSlideIn 0.8s ease-out 0.4s both;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeSlideIn 0.8s ease-out 0.5s both;
+        }
+
+        .detail-meta span {
+            background: #1a1a1a;
+            color: #42A5F5;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 2px solid #1a1a1a;
+            box-shadow: 3px 3px 0 #1a1a1a;
+            transition: all 0.2s ease;
+        }
+
+        .detail-meta span:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 #1a1a1a;
+        }
+
+        .detail-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .detail-content {
+            background: #fff;
+            border: 3px solid #1a1a1a;
+            border-radius: 16px;
+            box-shadow: 6px 6px 0 #1a1a1a;
+            padding: 45px;
+            margin-bottom: 40px;
+            animation: fadeSlideIn 0.8s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .detail-content:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0 #1a1a1a;
+        }
+
+        .detail-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1a1a1a;
+            position: relative;
+        }
+
+        .detail-content h2::before {
+            content: '◈';
+            margin-right: 10px;
+            color: #42A5F5;
+        }
+
+        .detail-content p {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .detail-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #42A5F5;
+            padding: 16px 45px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 3px solid #1a1a1a;
+            box-shadow: 4px 4px 0 #42A5F5;
+            transition: all 0.25s ease;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 #42A5F5;
+            background: #333;
+        }
+
+        .back-link:active {
+            transform: translate(0, 0);
+            box-shadow: 2px 2px 0 #42A5F5;
+        }
+
+        .detail-section::before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #1a1a1a;
+            margin: 0 auto 40px;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .detail-hero {
+                min-height: 50vh;
+                padding: 40px 15px;
+            }
+
+            .detail-icon {
+                width: 160px;
+                height: 160px;
+            }
+
+            .detail-title {
+                font-size: 2.5rem;
+            }
+
+            .detail-content {
+                padding: 30px 25px;
+            }
+
+            .detail-content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbol-defs" style="display: none;">
+        <symbol id="rice-sea" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="55" rx="33" ry="18" fill="#E8DCC4" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M15 65 Q25 60 35 65 Q45 70 55 65 Q65 60 75 65 Q85 70 95 65" stroke="#4FC3F7" stroke-width="2.5"
+                fill="none" />
+            <path d="M15 72 Q25 67 35 72 Q45 77 55 72 Q65 67 75 72 Q85 77 95 72" stroke="#29B6F6" stroke-width="2"
+                fill="none" />
+            <line x1="50" y1="20" x2="50" y2="35" stroke="#66BB6A" stroke-width="2" />
+            <ellipse cx="50" cy="20" rx="3" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="1.5" />
+        </symbol>
+    </svg>
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="../../index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="../../index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li>
+            <li><a href="../index.html" class="nav-item active"><span class="nav-item-num">01</span>谷种图鉴</a></li>
+            <li><a href="../../Notes/index.html" class="nav-item"><span class="nav-item-num">02</span>乡野手记</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </nav>
+    <section class="detail-hero">
+        <div class="detail-icon"><svg viewBox="0 0 100 100">
+                <use href="#rice-sea"></use>
+            </svg></div>
+        <h1 class="detail-title">海水稻</h1>
+        <div class="detail-latin">Oryza sativa L. saline-tolerant</div>
+        <div class="detail-meta"><span>青岛</span><span>耐盐碱</span><span>2017 培育</span></div>
+    </section>
+    <section class="detail-section">
+        <div class="detail-content">
+            <h2>品种特性</h2>
+            <p>具有耐盐碱、耐涝、抗病等特性，可在含盐 0.3%-0.6% 的滩涂和盐碱地种植生长。这是农业育种史上的重大突破。</p>
+            <p>海水稻的根系发达，吸收海水中的矿物质，使得米粒天然含有多钟微量元素，具有独特的营养价值。</p>
+        </div>
+        <div class="detail-content">
+            <h2>研发意义</h2>
+            <p>袁隆平院士团队研发，有望让中国15亿亩盐碱地变为粮仓。青岛海水稻研究发展中心是海水稻的核心研发基地。</p>
+            <p>海水稻的成功研发，对于保障国家粮食安全、改造盐碱地具有重要的战略意义。</p>
+        </div>
+        <div class="detail-content">
+            <h2>推广前景</h2>
+            <p>2020年亩产突破800公斤，已在山东、新疆、黑龙江、内蒙古等地大面积推广种植。</p>
+            <p>海水稻米粒呈胭脂红色，富含硒、氨基酸等营养成分，口感独特，被誉为"米中贵族"。</p>
+        </div>
+        <div style="text-align: center;"><a href="../index.html" class="back-link">← 返回谷种图鉴</a></div>
+    </section>
+    <footer class="page-footer">
+        <div class="page-footer-emblem"><span>薪脉</span><span class="sep">·</span><span>谷种图鉴</span><span
+                class="sep">·</span><span>一粟承乡野</span></div>
+        <div class="page-footer-copy">© 2026 NCDA · 谷种详情页 · <a href="../../index.html">回到卷轴首页</a></div>
+    </footer>
+    <script>
+        window.addEventListener('scroll', () => { const nav = document.getElementById('topNav'); if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); });
+        const toggle = document.getElementById('navToggle'); const list = document.querySelector('.nav-list');
+        if (toggle && list) { toggle.addEventListener('click', () => list.classList.toggle('open')); }
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.detail-content').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; observer.observe(el); });
+    </script>
+</body>
+
+</html>

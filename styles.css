@@ -11,6 +11,7 @@
     --comic-green-light: #e8f5e9;
     --comic-green-dark: #2e7d32;
     --comic-gold: #ffd700;
+    --comic-yellow: #fff9c4;
     --shadow-offset: 6px;
     --border-width: 3px;
 }
@@ -48,7 +49,7 @@ body {
     transform: translateY(-50%);
     width: 80px;
     height: 70vh;
-    z-index: 1000;
+    z-index: 100;
 }
 
 .progress-track {
@@ -1215,22 +1216,22 @@ body {
 
 /* 春季 - 嫩绿稻田 */
 .season-bg-layer.spring {
-    background-image: url('./images/春.png');
+    background-image: url('./images/spring.png');
 }
 
 /* 夏季 - 盛夏稻田 */
 .season-bg-layer.summer {
-    background-image: url('./images/夏.png');
+    background-image: url('./images/summer.png');
 }
 
 /* 秋季 - 金色稻田 */
 .season-bg-layer.autumn {
-    background-image: url('./images/秋.png');
+    background-image: url('./images/autumn.png');
 }
 
 /* 冬季 - 雪白稻田 */
 .season-bg-layer.winter {
-    background-image: url('./images/冬.png');
+    background-image: url('./images/winter.png');
 }
 
 .season-title {
@@ -3328,8 +3329,8 @@ body {
 }
 
 /* 主页内容下移（避开顶部导航） */
-body.has-top-nav .prologue {
-    padding-top: 80px;
+body.has-top-nav section.detail-hero {
+    padding-top: 140px !important;
 }
 
 @media (max-width: 900px) {
@@ -4143,6 +4144,76 @@ body.has-top-nav .prologue {
     margin-bottom: 0;
 }
 
+/* 谷种图鉴 - 查看详情链接 */
+.codex-detail-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: var(--comic-white);
+    border: 3px solid var(--comic-black);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--comic-black);
+    color: var(--comic-black);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    align-self: flex-start;
+}
+
+.codex-detail-link:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--comic-gold);
+    background: #fffde7;
+}
+
+.codex-detail-link:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 var(--comic-black);
+}
+
+/* 乡野手记 - 查看详情链接 */
+.field-detail-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: var(--comic-white);
+    border: 3px solid var(--comic-black);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--comic-black);
+    color: var(--comic-black);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.field-detail-link:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--comic-gold);
+    background: #fffde7;
+}
+
+.field-detail-link:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 var(--comic-black);
+}
+
+/* 卡片链接包装 */
+.flip-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.flip-card-link:hover .flip-card:not(.flipped) {
+    transform: translate(-4px, -4px);
+}
+
+.flip-card-link:hover .flip-card:not(.flipped) .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
 /* 节气卡片翻转 */
 .solar-flip-card {
     perspective: 1000px;
@@ -4280,6 +4351,19 @@ body.has-top-nav .prologue {
 
 .field-note-detail p:last-child {
     margin-bottom: 0;
+}
+
+/* 乡野手记卡片链接包装 */
+.flip-card-link .field-flip-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.flip-card-link:hover .field-flip-card:not(.flipped) {
+    transform: translate(-4px, -4px);
+}
+
+.flip-card-link:hover .field-flip-card:not(.flipped) .field-flip-inner {
+    transform: rotateY(180deg);
 }
 
 /* ===================================================================

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>糙米 · 谷种图鉴 · 薪脉・一粟承乡野</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        .detail-hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #EFEBE9 0%, #D7CCC8 100%);
+            border-bottom: 4px solid #1a1a1a;
+            padding: 40px 20px;
+        }
+        .detail-icon {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 30px;
+        }
+        .detail-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        .detail-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .detail-latin {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .detail-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .detail-meta span {
+            background: #1a1a1a;
+            color: #8D6E63;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        .detail-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .detail-content {
+            background: #fff;
+            border: 3px solid #1a1a1a;
+            border-radius: 12px;
+            box-shadow: 8px 8px 0 #1a1a1a;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .detail-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a1a1a;
+        }
+        .detail-content p {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+        .back-link {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #FFD54F;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 900;
+            text-decoration: none;
+            border: 3px solid #1a1a1a;
+            box-shadow: 4px 4px 0 #FFD54F;
+            transition: all 0.2s;
+        }
+        .back-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #FFD54F;
+        }
+    </style>
+</head>
+<body class="has-top-nav">
+    <!-- SVG图标资源 -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbol-defs" style="display: none;">
+        <symbol id="rice-brown" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="50" rx="33" ry="19" fill="#8B6F47" stroke="#1a1a1a" stroke-width="3" />
+            <path d="M27 50 Q50 42 73 50" stroke="#5D4037" stroke-width="2" fill="none" />
+            <path d="M29 56 Q50 64 71 56" stroke="#5D4037" stroke-width="2" fill="none" />
+            <line x1="35" y1="40" x2="35" y2="60" stroke="#5D4037" stroke-width="1" />
+            <line x1="50" y1="38" x2="50" y2="62" stroke="#5D4037" stroke-width="1" />
+            <line x1="65" y1="40" x2="65" y2="60" stroke="#5D4037" stroke-width="1" />
+        </symbol>
+    </svg>
+    <nav class="top-nav" id="topNav">
+        <a class="nav-logo" href="../../index.html">
+            <svg viewBox="0 0 40 40" class="nav-logo-svg">
+                <ellipse cx="20" cy="25" rx="10" ry="6" fill="#FFD54F" stroke="#1a1a1a" stroke-width="2.5" />
+                <path d="M20 19 Q20 10 16 7" stroke="#4CAF50" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <ellipse cx="14" cy="6" rx="4" ry="2.5" fill="#66BB6A" stroke="#1a1a1a" stroke-width="1.5" />
+            </svg>
+            <span class="nav-logo-text">薪脉</span>
+        </a>
+        <ul class="nav-list">
+            <li><a href="../../index.html" class="nav-item"><span class="nav-item-num">00</span>卷轴首页</a></li>
+            <li><a href="../index.html" class="nav-item active"><span class="nav-item-num">01</span>谷种图鉴</a></li>
+            <li><a href="../../Notes/index.html" class="nav-item"><span class="nav-item-num">02</span>乡野手记</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <section class="detail-hero">
+        <div class="detail-icon">
+            <svg viewBox="0 0 100 100">
+                <use href="#rice-brown"></use>
+            </svg>
+        </div>
+        <h1 class="detail-title">糙米</h1>
+        <div class="detail-latin">Oryza sativa L. brown rice</div>
+        <div class="detail-meta">
+            <span>通用</span>
+            <span>全谷物</span>
+            <span>营养米</span>
+        </div>
+    </section>
+
+    <section class="detail-section">
+        <div class="detail-content">
+            <h2>产品特性</h2>
+            <p>保留稻壳、麸皮和胚芽，呈棕褐色，口感较粗。与精白米相比，糙米是"全谷物"食品。</p>
+            <p>糙米仅脱去外壳，保留了稻谷中大部分的营养成分，是健康饮食的推荐选择。</p>
+        </div>
+
+        <div class="detail-content">
+            <h2>营养价值</h2>
+            <p>膳食纤维含量是白米的3倍，富含B族维生素和矿物质。糙米中的γ-氨基丁酸（GABA）含量较高，具有安神、降血压等功效。</p>
+            <p>麸皮中富含膳食纤维和抗氧化物质，胚芽中富含维生素E和不饱和脂肪酸。</p>
+        </div>
+
+        <div class="detail-content">
+            <h2>食用建议</h2>
+            <p>糙米需要提前浸泡2-4小时再煮，口感更佳。可与白米按1:1比例混合煮食，适合现代人的健康饮食需求。</p>
+            <p>糙米寿司、糙米粥、糙米饭团都是不错的食用方式。</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="../index.html" class="back-link">← 返回谷种图鉴</a>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <div class="page-footer-emblem">
+            <span>薪脉</span><span class="sep">·</span><span>谷种图鉴</span><span class="sep">·</span><span>一粟承乡野</span>
+        </div>
+        <div class="page-footer-copy">
+            © 2026 NCDA · 谷种详情页 · <a href="../../index.html">回到卷轴首页</a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('topNav');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+        const toggle = document.getElementById('navToggle');
+        const list = document.querySelector('.nav-list');
+        if (toggle && list) {
+            toggle.addEventListener('click', () => list.classList.toggle('open'));
+        }
+        // 滚动进入动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.detail-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
